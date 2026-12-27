@@ -1,0 +1,335 @@
+{
+  "rehabExercises": {
+    "steps": {
+      "patient": "Patient",
+      "exercise": "Exercise",
+      "preview": "Preview",
+      "training": "Training",
+      "review": "Review"
+    },
+    "units": {
+      "percent": "{value}%",
+      "seconds": "{value} s",
+      "minutes": "{value} min",
+      "milliseconds": "{value} ms",
+      "outOf100": "/100",
+      "points": "{value} pts"
+    },
+    "difficultyLevels": {
+      "intro": "Introductory",
+      "standard": "Standard",
+      "advanced": "Advanced"
+    },
+    "patientStep": {
+      "title": "Select patient",
+      "hint": "Choose the patient for this rehabilitation session.",
+      "searchPlaceholder": "Search by name, ID or pathology…",
+      "filters": {
+        "all": "All",
+        "recent": "Trained this week",
+        "risk": "At risk",
+        "stale": "No session for 30 days"
+      },
+      "noMatch": "No patient matches “{term}”.",
+      "noPatients": "No patient in this list.",
+      "clearSearch": "Clear search",
+      "next": "Choose exercise",
+      "filterLabel": "Filter patients",
+      "columns": {
+        "patient": "Patient",
+        "condition": "Condition",
+        "score": "Score",
+        "lastRehab": "Last rehab session",
+        "status": "Status"
+      }
+    },
+    "lastSession": {
+      "none": "Never",
+      "today": "Today",
+      "yesterday": "Yesterday",
+      "daysAgo": "{days} days ago"
+    },
+    "exerciseStep": {
+      "library": "Exercise library",
+      "difficulty": "Difficulty",
+      "duration": "Duration",
+      "next": "Preview exercise",
+      "suggestedTag": "Suggested",
+      "suggestion": {
+        "noHistory": "Suggested: {level}. No measured run of this exercise yet, so this is the library's level.",
+        "noHistoryProgram": "Suggested: {level}, from the latest assessment. No measured run of this exercise yet.",
+        "promote": "Suggested: {level}. The last two runs at {from} scored 78 or more.",
+        "demote": "Suggested: {level}. The last run at {from} scored {score}, under 45.",
+        "stay": "Suggested: {level}, the level of the last run ({score}/100). Two runs in a row at 78 or more move up a level; a run under 45 moves down.",
+        "top": "Suggested: {level}. The last two runs scored 78 or more at the highest level."
+      },
+      "runCount": {
+        "one": "{count} run",
+        "other": "{count} runs"
+      },
+      "recommendedRank": "Recommended {rank}",
+      "notTried": "Not tried yet"
+    },
+    "preview": {
+      "title": "Therapeutic preview",
+      "cameraSetup": "Camera setup",
+      "cameraChecklist": [
+        "Whole body visible, head to feet",
+        "Stand 2–3 m from the camera",
+        "Even lighting, no strong backlight",
+        "Feet hip-width apart, arms free to move"
+      ],
+      "simulate": "Watch a simulation",
+      "begin": "Begin training",
+      "goalTitle": "What the patient does"
+    },
+    "training": {
+      "backToSetup": "Back to setup",
+      "restart": "Restart",
+      "endTraining": "End training",
+      "end": "End",
+      "pause": "Pause",
+      "resume": "Resume",
+      "paused": "Paused",
+      "time": "Time",
+      "elapsedOfTotal": "{elapsed} s / {total} s",
+      "control": "Controlled by",
+      "requestingCamera": "Waiting for camera access…",
+      "cameraUnavailable": "Camera unavailable",
+      "cameraErrors": {
+        "permissionDenied": "Camera access was refused. Allow it in the browser settings to track the patient.",
+        "noCamera": "No camera was found on this computer.",
+        "failed": "The camera could not be started."
+      },
+      "simulationExplanation": "The simulation plays the exercise with a scripted movement. Its results are labelled as simulated and do not describe the patient.",
+      "useSimulation": "Run as simulation",
+      "simulationActive": "Simulation: the movement is scripted, not measured.",
+      "simulatedBadge": "Simulated",
+      "getReady": "Get ready",
+      "trackingInstruction": "Full-body tracking controls the exercise once the patient is in view.",
+      "liveDone": "{hits} done",
+      "liveMissed": "{misses} missed",
+      "liveHeld": "{held} s held",
+      "success": "Success so far",
+      "you": "You",
+      "showCamera": "Show the camera",
+      "showWorld": "Show the game world",
+      "mirrorCamera": "Camera",
+      "mirrorFigure": "Simulated"
+    },
+    "cues": {
+      "waitingTracking": "Waiting for full-body tracking",
+      "standInView": "Stand in view of the camera",
+      "leanLeft": "Lean left",
+      "leanRight": "Lean right",
+      "leanForward": "Lean forward",
+      "leanBackward": "Lean backward",
+      "touchTarget": "Touch the target with either hand",
+      "squatDown": "Squat down to the line, with control",
+      "liftOneFoot": "Lift one foot to start the hold",
+      "singleLegHold": "Hold steady on one leg",
+      "singleLegCenter": "Stay over your standing leg",
+      "getReady": "Get ready, the next one is coming",
+      "holdSteady": "Good, hold steady",
+      "feetTogether": "Bring your feet together",
+      "shiftLeft": "Shift slightly to your left",
+      "shiftRight": "Shift slightly to your right",
+      "shiftForward": "Shift slightly forward",
+      "shiftBackward": "Shift slightly back",
+      "holdTarget": "Hold it there",
+      "returnCenter": "Come back to the center",
+      "followGuide": "Follow the guide dot",
+      "touchWithLeft": "Cross over: touch it with your left hand",
+      "touchWithRight": "Cross over: touch it with your right hand",
+      "popWithLeft": "Pop the blue balloon with your left hand",
+      "popWithRight": "Pop the orange balloon with your right hand",
+      "popBoth": "Pop each balloon with the hand of its color",
+      "wrongHand": "Use the other hand",
+      "holdBottom": "Hold at the bottom",
+      "standUp": "Stand back up",
+      "gapLeft": "Move left, into the gap",
+      "gapRight": "Move right, into the gap",
+      "stayInGap": "Good, stay in the gap"
+    },
+    "metrics": {
+      "score": "Score",
+      "accuracy": "Accuracy",
+      "stability": "Stability",
+      "smoothness": "Smoothness",
+      "success": "Success",
+      "reaction": "Reaction",
+      "tracking": "Tracking",
+      "zoneExits": "Zone exits",
+      "targetsHit": "Completed",
+      "targetsMissed": "Missed",
+      "heldTime": "Time held"
+    },
+    "review": {
+      "kicker": "Training review",
+      "title": "{exercise} completed",
+      "subtitle": "{patient} · estimated training indicators",
+      "simulatedBadge": "Simulated",
+      "simulatedNotice": "This run used the simulation: the movement was scripted by the app, so these values do not describe the patient.",
+      "medals": {
+        "gold": "Gold",
+        "silver": "Silver",
+        "bronze": "Bronze",
+        "participation": "Participation"
+      },
+      "trajectoryTitle": "Trajectory and control",
+      "trajectoryDesc": "Path of the patient's marker (color) against the target (yellow).",
+      "fieldLabel": "Estimated balance control field",
+      "notRecordedMessage": "The session ended before enough full-body tracking data was collected, so no score, chart or interpretation is shown.",
+      "scoresTitle": "Session scores",
+      "clinicalScore": "Training score",
+      "diagnosticLimit": "Heuristic training indicators computed from the exercise. They are not a diagnostic measurement.",
+      "save": "Save session",
+      "saving": "Saving…",
+      "saved": "Session saved",
+      "savedNotice": "Rehabilitation session saved.",
+      "readOnlyHint": "Saving needs the server; it is not reachable right now.",
+      "noDataToSave": "Nothing to save: no tracking data was recorded.",
+      "repeat": "Repeat exercise",
+      "openPatientRehab": "Open patient record",
+      "recommendationsTitle": "Next steps",
+      "recommendationsSimulated": "Suggestions are only given for measured runs, not for simulations.",
+      "notEnoughProgress": "At least two measured sessions are needed to show a trend.",
+      "thisSession": "This run",
+      "successSentence": {
+        "insideTime": "{held} s of {tracked} s inside the circle",
+        "oneFootTime": "{held} s of {tracked} s on one foot, in holds of {minHold} s or more",
+        "targetsHeld": "{hits} of {total} targets held",
+        "gatesPassed": "{hits} of {total} gates passed",
+        "turnsPassed": "{hits} of {total} turns passed",
+        "targetsTouched": "{hits} of {total} targets touched",
+        "balloonsPopped": "{hits} of {total} balloons popped",
+        "squatsToDepth": "{hits} of {total} squats to depth",
+        "wallsPassed": "{hits} of {total} walls passed"
+      },
+      "how": {
+        "title": "How this score is computed",
+        "formula": "Score = Success × (0.6 + 0.4 × Quality). Success sets the score; the quality of execution can take away up to 40 % of it.",
+        "qualityIntro": "Quality is the mean of:",
+        "success": {
+          "insideTime": "Success: share of the tracked time spent inside the circle, in the required stance.",
+          "oneFootTime": "Success: share of the tracked time spent on one foot inside the zone, counting only holds of the required length. The zone is centered where the body was when the foot lifted.",
+          "targetsHeld": "Success: share of targets reached and held for the required time before they timed out.",
+          "gatesPassed": "Success: share of gates reached between half a second before and one second after the guide dot.",
+          "turnsPassed": "Success: share of turns reached between half a second before and one second after the guide dot.",
+          "targetsTouched": "Success: share of targets touched before they timed out, with the named hand when there is one.",
+          "balloonsPopped": "Success: share of balloons popped with the hand of their color before they burst.",
+          "squatsToDepth": "Success: share of cued squats that reached the depth line and then stood back up.",
+          "wallsPassed": "Success: share of walls the whole avatar passed through the gap."
+        },
+        "quality": {
+          "accuracy": "Accuracy: 100 on the target, 0 when no closer than a body standing still at its start position.",
+          "stability": "Stability: 100 when the body center stays put, 0 when it drifts a quarter of the way to the edge of the field (RMS).",
+          "stabilitySideways": "Stability: sideways drift of the body center only, since going down is the task. 100 when it stays put, 0 at a quarter of the way to the edge (RMS).",
+          "smoothness": "Smoothness: how even the speed is while moving. 100 at a constant speed, 0 when the speed varies as much as its average.",
+          "reaction": "Reaction: time from a task appearing to the first contact. 100 at 0.4 s or less, 0 at the time limit ({limit} s)."
+        }
+      },
+      "chooseAnother": "Another exercise",
+      "exerciseTrendTitle": "{exercise}: recent runs",
+      "traceStart": "Start",
+      "traceEnd": "End"
+    },
+    "summary": {
+      "averageScore": "Average score",
+      "improvement": "Change since first"
+    },
+    "recommendations": {
+      "excellent": "Excellent run: consider a higher difficulty next session.",
+      "good": "Good run. Keep this consistency and aim for 85 or more over the next sessions.",
+      "accuracyLow": "Accuracy is below target: lower the difficulty to build precise body control.",
+      "accuracyHigh": "High accuracy: lengthen the session to build endurance.",
+      "stabilityLow": "Stability needs work: practice slow, controlled holds before dynamic movement.",
+      "stabilityHigh": "Strong stability: progress to path following or obstacle avoidance.",
+      "successLow": "Low success rate: slower, more deliberate movements will help.",
+      "reactionSlow": "Slow reactions: weight-shift and balloon exercises train responsiveness.",
+      "balanced": "Well-rounded run. Increase the challenge gradually with a longer duration or a higher difficulty."
+    },
+    "reasons": {
+      "baseline": "Establish baseline static control.",
+      "transferIntro": "Introduce controlled forward, backward and lateral transfer.",
+      "coordinatedReach": "Build coordinated reach on a stable base.",
+      "improveStatic": "Improve static control and reduce corrective sway.",
+      "consolidateStatic": "Consolidate static postural endurance.",
+      "improveTransfer": "Improve controlled forward, backward and lateral weight transfer.",
+      "improveCoordination": "Asymmetry found: train coordination and arm control on a stable base.",
+      "improveTrajectory": "Improve movement precision and smoothness."
+    },
+    "goals": {
+      "stillness": "Keep your body center inside the circle for the whole run.",
+      "stillnessFeetTogether": "Stand with your feet together and keep your body center inside the circle for the whole run.",
+      "weightShift": "Lean to each target, hold it for {hold} s, then come back to the center. Each target waits {window} s.",
+      "path": "Follow the guide dot around the figure eight and pass through each gate. One lap takes {lap} s.",
+      "maze": "Follow the guide dot along the route and through each turn. A new turn comes every {segment} s.",
+      "reach": "Touch each target with either hand within {timeout} s, before it disappears.",
+      "reachCross": "Touch each target within {timeout} s, before it disappears. Targets with a hand label sit across your body: touch them with that hand.",
+      "balloon": "Pop each balloon with the hand of its color, blue for left and orange for right, before it bursts after {lifespan} s.",
+      "balloonTwo": "Two balloons at a time: pop each with the hand of its color, blue for left and orange for right, before it bursts after {lifespan} s.",
+      "squat": "Squat until your hips drop {depth} % of your leg height, then stand back up. One squat every {period} s.",
+      "squatHold": "Squat until your hips drop {depth} % of your leg height, hold {hold} s, then stand back up. One squat every {period} s.",
+      "singleLeg": "Lift one foot and stay steady over the standing leg. Only holds of {hold} s or more count.",
+      "obstacle": "Shift sideways so you fit through the gap in each wall. A wall comes every {interval} s and the gaps alternate sides.",
+      "obstacleFaster": "Shift sideways so you fit through the gap in each wall. A wall comes every {interval} s, the gaps alternate sides and the walls speed up as you pass them."
+    },
+    "exercises": {
+      "stability_challenge": {
+        "focus": "Static balance · Sway reduction · Postural control",
+        "description": "Keep the body center inside a circle for the whole run; from the standard level, with the feet together.",
+        "control": "Body center",
+        "primaryGoal": "Static postural control"
+      },
+      "weight_shift_trainer": {
+        "focus": "Forward, backward and lateral weight transfer",
+        "description": "Shift the body center towards targets in front, behind and to each side, then return to the center.",
+        "control": "Body center",
+        "primaryGoal": "Controlled weight transfer"
+      },
+      "path_following": {
+        "focus": "Precision · Smoothness · Controlled trajectory",
+        "description": "Follow a guide dot around a figure eight with the body center, passing through gates on the way.",
+        "control": "Body center",
+        "primaryGoal": "Movement precision"
+      },
+      "balance_maze": {
+        "focus": "Coordination · Multi-directional balance",
+        "description": "Follow a guide dot along a route of right-angle turns in every direction.",
+        "control": "Body center",
+        "primaryGoal": "Dynamic coordination"
+      },
+      "reach_touch": {
+        "focus": "Mobility · Coordination · Hand targeting",
+        "description": "Touch targets at arm's length before they disappear; some sit across the body and name the hand that must cross to them.",
+        "control": "Hands",
+        "primaryGoal": "Reach coordination"
+      },
+      "balloon_pop": {
+        "focus": "Hand reach · Reaction time · Coordination",
+        "description": "Pop rising balloons with the hand of their color before they burst, without losing postural control.",
+        "control": "Hands",
+        "primaryGoal": "Reaction and reach"
+      },
+      "squat_trainer": {
+        "focus": "Lower-limb strength · Knee and hip control",
+        "description": "Squat to a depth line and stand back up on a steady tempo; depth is read from the drop of the hips.",
+        "control": "Knees and hips",
+        "primaryGoal": "Lower-limb control"
+      },
+      "single_leg_balance": {
+        "focus": "Static stability · Foot-lift detection",
+        "description": "Lift one foot and stay steady over the standing leg; only holds of the required length count.",
+        "control": "Feet and body center",
+        "primaryGoal": "Single-leg stability"
+      },
+      "obstacle_avoidance": {
+        "focus": "Dynamic balance · Anticipatory weight shift",
+        "description": "Shift sideways through gaps in falling walls while keeping a safe, controlled stance.",
+        "control": "Body center",
+        "primaryGoal": "Anticipatory balance"
+      }
+    }
+  }
+}

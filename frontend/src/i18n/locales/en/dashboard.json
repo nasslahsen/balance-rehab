@@ -1,0 +1,31 @@
+{
+  "emptyClinicTitle": "No patients yet",
+  "emptyClinicBody": "Load the demo clinic (11 fictional patients with assessment histories ending today), or add your first patient.",
+  "emptyClinicReadOnly": "The server is not running, so there is nothing to show yet.",
+  "loadDemoData": "Load the demo clinic",
+  "pointsChange": "{value} pts",
+  "dashboardPage": {
+    "greetingMorning": "Good morning, {name}",
+    "greetingAfternoon": "Good afternoon, {name}",
+    "greetingEvening": "Good evening, {name}",
+    "overview": "Overview",
+    "sinceLastMonth": "since last month",
+    "rehabThisWeek": "Rehab this week",
+    "averageOutOf100": "average {score}/100",
+    "needsAttention": "Needs attention",
+    "needsAttentionNone": "No patient is flagged for follow-up.",
+    "seeAllNeedingReview": "See all {count}",
+    "patientStatus": "Patient status",
+    "clinicScore": "Clinic average score",
+    "rehabWeeks": "Rehab sessions per week",
+    "assessmentsCount": {
+      "one": "{count} assessment",
+      "other": "{count} assessments"
+    },
+    "sessionsCount": {
+      "one": "{count} session",
+      "other": "{count} sessions"
+    },
+    "recentVisits": "Recent visits"
+  }
+}

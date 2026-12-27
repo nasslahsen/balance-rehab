@@ -1,0 +1,335 @@
+{
+  "rehabExercises": {
+    "steps": {
+      "patient": "Patient",
+      "exercise": "Exercice",
+      "preview": "Aperçu",
+      "training": "Entraînement",
+      "review": "Bilan"
+    },
+    "units": {
+      "percent": "{value} %",
+      "seconds": "{value} s",
+      "minutes": "{value} min",
+      "milliseconds": "{value} ms",
+      "outOf100": "/100",
+      "points": "{value} pts"
+    },
+    "difficultyLevels": {
+      "intro": "Initiation",
+      "standard": "Standard",
+      "advanced": "Avancé"
+    },
+    "patientStep": {
+      "title": "Choisir le patient",
+      "hint": "Sélectionnez le patient pour cette séance de rééducation.",
+      "searchPlaceholder": "Rechercher par nom, identifiant ou pathologie…",
+      "filters": {
+        "all": "Tous",
+        "recent": "Entraînés cette semaine",
+        "risk": "À risque",
+        "stale": "Aucune séance depuis 30 jours"
+      },
+      "noMatch": "Aucun patient ne correspond à « {term} ».",
+      "noPatients": "Aucun patient dans cette liste.",
+      "clearSearch": "Effacer la recherche",
+      "next": "Choisir l’exercice",
+      "filterLabel": "Filtrer les patients",
+      "columns": {
+        "patient": "Patient",
+        "condition": "Pathologie",
+        "score": "Score",
+        "lastRehab": "Dernière séance",
+        "status": "Statut"
+      }
+    },
+    "lastSession": {
+      "none": "Jamais",
+      "today": "Aujourd’hui",
+      "yesterday": "Hier",
+      "daysAgo": "Il y a {days} jours"
+    },
+    "exerciseStep": {
+      "library": "Bibliothèque d’exercices",
+      "difficulty": "Difficulté",
+      "duration": "Durée",
+      "next": "Aperçu de l’exercice",
+      "suggestedTag": "Suggéré",
+      "suggestion": {
+        "noHistory": "Suggéré : {level}. Aucune séance mesurée de cet exercice pour l’instant, c’est donc le niveau de la bibliothèque.",
+        "noHistoryProgram": "Suggéré : {level}, d’après le dernier bilan. Aucune séance mesurée de cet exercice pour l’instant.",
+        "promote": "Suggéré : {level}. Les deux dernières séances au niveau {from} ont obtenu 78 ou plus.",
+        "demote": "Suggéré : {level}. La dernière séance au niveau {from} a obtenu {score}, moins de 45.",
+        "stay": "Suggéré : {level}, le niveau de la dernière séance ({score}/100). Deux séances de suite à 78 ou plus font monter d’un niveau ; une séance sous 45 fait descendre.",
+        "top": "Suggéré : {level}. Les deux dernières séances ont obtenu 78 ou plus au niveau le plus élevé."
+      },
+      "runCount": {
+        "one": "{count} séance",
+        "other": "{count} séances"
+      },
+      "recommendedRank": "Recommandé {rank}",
+      "notTried": "Pas encore essayé"
+    },
+    "preview": {
+      "title": "Aperçu thérapeutique",
+      "cameraSetup": "Installation de la caméra",
+      "cameraChecklist": [
+        "Corps entier visible, de la tête aux pieds",
+        "Se placer à 2–3 m de la caméra",
+        "Éclairage homogène, sans contre-jour marqué",
+        "Pieds écartés à largeur de hanches, bras libres"
+      ],
+      "simulate": "Voir une simulation",
+      "begin": "Commencer l’entraînement",
+      "goalTitle": "Ce que fait le patient"
+    },
+    "training": {
+      "backToSetup": "Retour aux réglages",
+      "restart": "Recommencer",
+      "endTraining": "Terminer l’entraînement",
+      "end": "Terminer",
+      "pause": "Pause",
+      "resume": "Reprendre",
+      "paused": "En pause",
+      "time": "Temps",
+      "elapsedOfTotal": "{elapsed} s / {total} s",
+      "control": "Piloté par",
+      "requestingCamera": "En attente de l’accès à la caméra…",
+      "cameraUnavailable": "Caméra indisponible",
+      "cameraErrors": {
+        "permissionDenied": "L’accès à la caméra a été refusé. Autorisez-le dans les réglages du navigateur pour suivre le patient.",
+        "noCamera": "Aucune caméra n’a été trouvée sur cet ordinateur.",
+        "failed": "La caméra n’a pas pu démarrer."
+      },
+      "simulationExplanation": "La simulation joue l’exercice avec un mouvement programmé. Ses résultats sont signalés comme simulés et ne décrivent pas le patient.",
+      "useSimulation": "Lancer en simulation",
+      "simulationActive": "Simulation : le mouvement est programmé, pas mesuré.",
+      "simulatedBadge": "Simulé",
+      "getReady": "Préparez-vous",
+      "trackingInstruction": "Le suivi du corps entier pilote l’exercice dès que le patient est dans le champ.",
+      "liveDone": "{hits} réussis",
+      "liveMissed": "{misses} manqués",
+      "liveHeld": "{held} s tenues",
+      "success": "Réussite pour l’instant",
+      "you": "Vous",
+      "showCamera": "Afficher la caméra",
+      "showWorld": "Afficher le décor",
+      "mirrorCamera": "Caméra",
+      "mirrorFigure": "Simulé"
+    },
+    "cues": {
+      "waitingTracking": "En attente du suivi du corps entier",
+      "standInView": "Placez-vous dans le champ de la caméra",
+      "leanLeft": "Penchez-vous à gauche",
+      "leanRight": "Penchez-vous à droite",
+      "leanForward": "Penchez-vous en avant",
+      "leanBackward": "Penchez-vous en arrière",
+      "touchTarget": "Touchez la cible avec l’une ou l’autre main",
+      "squatDown": "Descendez jusqu’à la ligne, avec contrôle",
+      "liftOneFoot": "Levez un pied pour commencer le maintien",
+      "singleLegHold": "Tenez bien sur une jambe",
+      "singleLegCenter": "Restez au-dessus de la jambe d’appui",
+      "getReady": "Préparez-vous, la suite arrive",
+      "holdSteady": "Bien, restez stable",
+      "feetTogether": "Rapprochez les pieds",
+      "shiftLeft": "Décalez-vous un peu vers votre gauche",
+      "shiftRight": "Décalez-vous un peu vers votre droite",
+      "shiftForward": "Avancez un peu le corps",
+      "shiftBackward": "Reculez un peu le corps",
+      "holdTarget": "Tenez la position",
+      "returnCenter": "Revenez au centre",
+      "followGuide": "Suivez le point guide",
+      "touchWithLeft": "Croisez : touchez-la avec la main gauche",
+      "touchWithRight": "Croisez : touchez-la avec la main droite",
+      "popWithLeft": "Éclatez le ballon bleu avec la main gauche",
+      "popWithRight": "Éclatez le ballon orange avec la main droite",
+      "popBoth": "Éclatez chaque ballon avec la main de sa couleur",
+      "wrongHand": "Utilisez l’autre main",
+      "holdBottom": "Tenez en bas",
+      "standUp": "Remontez",
+      "gapLeft": "Allez à gauche, dans l’ouverture",
+      "gapRight": "Allez à droite, dans l’ouverture",
+      "stayInGap": "Bien, restez dans l’ouverture"
+    },
+    "metrics": {
+      "score": "Score",
+      "accuracy": "Précision",
+      "stability": "Stabilité",
+      "smoothness": "Fluidité",
+      "success": "Réussite",
+      "reaction": "Réaction",
+      "tracking": "Suivi",
+      "zoneExits": "Sorties de zone",
+      "targetsHit": "Réussis",
+      "targetsMissed": "Manqués",
+      "heldTime": "Temps tenu"
+    },
+    "review": {
+      "kicker": "Bilan de l’entraînement",
+      "title": "Exercice terminé : {exercise}",
+      "subtitle": "{patient} · indicateurs d’entraînement estimés",
+      "simulatedBadge": "Simulé",
+      "simulatedNotice": "Cet essai a utilisé la simulation : le mouvement a été programmé par l’application, ces valeurs ne décrivent donc pas le patient.",
+      "medals": {
+        "gold": "Or",
+        "silver": "Argent",
+        "bronze": "Bronze",
+        "participation": "Participation"
+      },
+      "trajectoryTitle": "Trajectoire et contrôle",
+      "trajectoryDesc": "Trajet du repère du patient (en couleur) comparé à la cible (en jaune).",
+      "fieldLabel": "Champ estimé de contrôle de l’équilibre",
+      "notRecordedMessage": "La séance s’est terminée avant d’avoir recueilli assez de données de suivi du corps entier : aucun score, graphique ni interprétation n’est affiché.",
+      "scoresTitle": "Scores de la séance",
+      "clinicalScore": "Score d’entraînement",
+      "diagnosticLimit": "Indicateurs d’entraînement heuristiques, calculés à partir de l’exercice. Il ne s’agit pas d’une mesure diagnostique.",
+      "save": "Enregistrer la séance",
+      "saving": "Enregistrement…",
+      "saved": "Séance enregistrée",
+      "savedNotice": "Séance de rééducation enregistrée.",
+      "readOnlyHint": "L’enregistrement nécessite le serveur, qui est injoignable pour le moment.",
+      "noDataToSave": "Rien à enregistrer : aucune donnée de suivi n’a été recueillie.",
+      "repeat": "Refaire l’exercice",
+      "openPatientRehab": "Ouvrir l’onglet rééducation du patient",
+      "recommendationsTitle": "Prochaines étapes",
+      "recommendationsSimulated": "Les suggestions ne sont proposées que pour les essais mesurés, pas pour les simulations.",
+      "notEnoughProgress": "Il faut au moins deux séances mesurées pour afficher une évolution.",
+      "thisSession": "Cet essai",
+      "successSentence": {
+        "insideTime": "{held} s sur {tracked} s dans le cercle",
+        "oneFootTime": "{held} s sur {tracked} s sur un pied, en maintiens de {minHold} s ou plus",
+        "targetsHeld": "{hits} cibles tenues sur {total}",
+        "gatesPassed": "{hits} portes franchies sur {total}",
+        "turnsPassed": "{hits} virages franchis sur {total}",
+        "targetsTouched": "{hits} cibles touchées sur {total}",
+        "balloonsPopped": "{hits} ballons éclatés sur {total}",
+        "squatsToDepth": "{hits} squats à la bonne profondeur sur {total}",
+        "wallsPassed": "{hits} murs franchis sur {total}"
+      },
+      "how": {
+        "title": "Comment ce score est calculé",
+        "formula": "Score = Réussite × (0,6 + 0,4 × Qualité). La réussite fixe le score ; la qualité d’exécution peut en retirer jusqu’à 40 %.",
+        "qualityIntro": "La qualité est la moyenne de :",
+        "success": {
+          "insideTime": "Réussite : part du temps suivi passée dans le cercle, dans la position demandée.",
+          "oneFootTime": "Réussite : part du temps suivi passée sur un pied dans la zone, en ne comptant que les maintiens de la durée demandée. La zone est centrée là où était le corps quand le pied s’est levé.",
+          "targetsHeld": "Réussite : part des cibles atteintes et tenues le temps demandé avant la fin de leur délai.",
+          "gatesPassed": "Réussite : part des portes atteintes entre une demi-seconde avant et une seconde après le point guide.",
+          "turnsPassed": "Réussite : part des virages atteints entre une demi-seconde avant et une seconde après le point guide.",
+          "targetsTouched": "Réussite : part des cibles touchées avant la fin de leur délai, avec la main indiquée s’il y en a une.",
+          "balloonsPopped": "Réussite : part des ballons éclatés avec la main de leur couleur avant qu’ils éclatent seuls.",
+          "squatsToDepth": "Réussite : part des squats demandés qui ont atteint la ligne de profondeur puis sont remontés.",
+          "wallsPassed": "Réussite : part des murs que l’avatar entier a franchis par l’ouverture."
+        },
+        "quality": {
+          "accuracy": "Précision : 100 sur la cible, 0 si le corps n’en est pas plus près que s’il était resté immobile à sa position de départ.",
+          "stability": "Stabilité : 100 si le centre du corps ne bouge pas, 0 s’il dérive d’un quart de la distance au bord du champ (moyenne quadratique).",
+          "stabilitySideways": "Stabilité : dérive latérale du centre du corps seulement, puisque la descente est l’exercice. 100 s’il ne bouge pas, 0 à un quart de la distance au bord (moyenne quadratique).",
+          "smoothness": "Fluidité : régularité de la vitesse pendant le mouvement. 100 à vitesse constante, 0 quand la vitesse varie autant que sa moyenne.",
+          "reaction": "Réaction : temps entre l’apparition d’une tâche et le premier contact. 100 à 0,4 s ou moins, 0 à la limite de temps ({limit} s)."
+        }
+      },
+      "chooseAnother": "Autre exercice",
+      "exerciseTrendTitle": "{exercise} : séances récentes",
+      "traceStart": "Début",
+      "traceEnd": "Fin"
+    },
+    "summary": {
+      "averageScore": "Score moyen",
+      "improvement": "Évolution depuis la 1re"
+    },
+    "recommendations": {
+      "excellent": "Excellent essai : envisagez une difficulté supérieure à la prochaine séance.",
+      "good": "Bon essai. Gardez cette régularité et visez 85 ou plus lors des prochaines séances.",
+      "accuracyLow": "Précision inférieure à l’objectif : baissez la difficulté pour travailler un contrôle corporel précis.",
+      "accuracyHigh": "Précision élevée : allongez la séance pour travailler l’endurance.",
+      "stabilityLow": "La stabilité est à travailler : privilégiez des maintiens lents et contrôlés avant les mouvements dynamiques.",
+      "stabilityHigh": "Bonne stabilité : passez au suivi de trajectoire ou à l’évitement d’obstacles.",
+      "successLow": "Taux de réussite faible : des mouvements plus lents et plus délibérés aideront.",
+      "reactionSlow": "Réactions lentes : les exercices de transfert de poids et de ballons entraînent la réactivité.",
+      "balanced": "Essai équilibré. Augmentez progressivement la difficulté ou la durée."
+    },
+    "reasons": {
+      "baseline": "Établir le niveau de base du contrôle statique.",
+      "transferIntro": "Initier des transferts contrôlés avant, arrière et latéraux.",
+      "coordinatedReach": "Travailler l’atteinte coordonnée sur une base stable.",
+      "improveStatic": "Améliorer le contrôle statique et réduire les oscillations correctrices.",
+      "consolidateStatic": "Consolider l’endurance posturale statique.",
+      "improveTransfer": "Améliorer les transferts de poids contrôlés avant, arrière et latéraux.",
+      "improveCoordination": "Asymétrie relevée : travailler la coordination et le contrôle des bras sur une base stable.",
+      "improveTrajectory": "Améliorer la précision et la fluidité du mouvement."
+    },
+    "goals": {
+      "stillness": "Gardez le centre du corps dans le cercle pendant toute la séance.",
+      "stillnessFeetTogether": "Pieds joints, gardez le centre du corps dans le cercle pendant toute la séance.",
+      "weightShift": "Penchez-vous vers chaque cible, tenez {hold} s, puis revenez au centre. Chaque cible attend {window} s.",
+      "path": "Suivez le point guide sur le huit et passez par chaque porte. Un tour dure {lap} s.",
+      "maze": "Suivez le point guide le long du parcours et dans chaque virage. Un nouveau virage arrive toutes les {segment} s.",
+      "reach": "Touchez chaque cible avec l’une ou l’autre main en moins de {timeout} s, avant qu’elle disparaisse.",
+      "reachCross": "Touchez chaque cible en moins de {timeout} s, avant qu’elle disparaisse. Les cibles qui indiquent une main sont de l’autre côté du corps : touchez-les avec cette main.",
+      "balloon": "Éclatez chaque ballon avec la main de sa couleur, bleu pour la gauche et orange pour la droite, avant qu’il éclate seul au bout de {lifespan} s.",
+      "balloonTwo": "Deux ballons à la fois : éclatez chacun avec la main de sa couleur, bleu pour la gauche et orange pour la droite, avant qu’il éclate seul au bout de {lifespan} s.",
+      "squat": "Fléchissez jusqu’à ce que les hanches descendent de {depth} % de la hauteur de jambe, puis remontez. Un squat toutes les {period} s.",
+      "squatHold": "Fléchissez jusqu’à ce que les hanches descendent de {depth} % de la hauteur de jambe, tenez {hold} s, puis remontez. Un squat toutes les {period} s.",
+      "singleLeg": "Levez un pied et restez stable au-dessus de la jambe d’appui. Seuls les maintiens de {hold} s ou plus comptent.",
+      "obstacle": "Décalez-vous sur le côté pour passer par l’ouverture de chaque mur. Un mur arrive toutes les {interval} s et les ouvertures changent de côté.",
+      "obstacleFaster": "Décalez-vous sur le côté pour passer par l’ouverture de chaque mur. Un mur arrive toutes les {interval} s, les ouvertures changent de côté et les murs accélèrent à mesure que vous les passez."
+    },
+    "exercises": {
+      "stability_challenge": {
+        "focus": "Équilibre statique · Réduction des oscillations · Contrôle postural",
+        "description": "Garder le centre du corps dans un cercle pendant toute la séance ; pieds joints à partir du niveau standard.",
+        "control": "Centre du corps",
+        "primaryGoal": "Contrôle postural statique"
+      },
+      "weight_shift_trainer": {
+        "focus": "Transferts de poids avant, arrière et latéraux",
+        "description": "Déplacer le centre du corps vers des cibles devant, derrière et de chaque côté, puis revenir au centre.",
+        "control": "Centre du corps",
+        "primaryGoal": "Transfert de poids contrôlé"
+      },
+      "path_following": {
+        "focus": "Précision · Fluidité · Trajectoire contrôlée",
+        "description": "Suivre un point guide sur un huit avec le centre du corps, en passant par des portes.",
+        "control": "Centre du corps",
+        "primaryGoal": "Précision du mouvement"
+      },
+      "balance_maze": {
+        "focus": "Coordination · Équilibre multidirectionnel",
+        "description": "Suivre un point guide sur un parcours de virages à angle droit dans toutes les directions.",
+        "control": "Centre du corps",
+        "primaryGoal": "Coordination dynamique"
+      },
+      "reach_touch": {
+        "focus": "Mobilité · Coordination · Visée de la main",
+        "description": "Toucher des cibles à longueur de bras avant qu’elles disparaissent ; certaines sont de l’autre côté du corps et indiquent la main qui doit croiser.",
+        "control": "Mains",
+        "primaryGoal": "Coordination de l’atteinte"
+      },
+      "balloon_pop": {
+        "focus": "Atteinte manuelle · Temps de réaction · Coordination",
+        "description": "Éclater des ballons qui montent avec la main de leur couleur avant qu’ils éclatent seuls, sans perdre le contrôle postural.",
+        "control": "Mains",
+        "primaryGoal": "Réaction et atteinte"
+      },
+      "squat_trainer": {
+        "focus": "Force des membres inférieurs · Contrôle des genoux et des hanches",
+        "description": "Descendre jusqu’à une ligne de profondeur et remonter à un rythme régulier ; la profondeur est lue à la descente des hanches.",
+        "control": "Genoux et hanches",
+        "primaryGoal": "Contrôle des membres inférieurs"
+      },
+      "single_leg_balance": {
+        "focus": "Stabilité statique · Détection du pied levé",
+        "description": "Lever un pied et rester stable au-dessus de la jambe d’appui ; seuls les maintiens de la durée demandée comptent.",
+        "control": "Pieds et centre du corps",
+        "primaryGoal": "Stabilité en appui unipodal"
+      },
+      "obstacle_avoidance": {
+        "focus": "Équilibre dynamique · Transfert de poids anticipé",
+        "description": "Se décaler latéralement pour passer par les ouvertures des murs qui descendent, en gardant une posture sûre et contrôlée.",
+        "control": "Centre du corps",
+        "primaryGoal": "Équilibre anticipatoire"
+      }
+    }
+  }
+}

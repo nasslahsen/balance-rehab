@@ -1,0 +1,271 @@
+{
+  "patientsPage": {
+    "addPatient": "Ajouter un patient",
+    "readOnly": "Lecture seule : le serveur est injoignable, les patients ne peuvent être ni ajoutés, ni modifiés, ni supprimés.",
+    "searchPlaceholder": "Rechercher un patient",
+    "statusFilter": "Filtrer par statut",
+    "filterAll": "Tous",
+    "noMatchTitle": "Aucun patient correspondant",
+    "emptyTitle": "Aucun patient pour l'instant",
+    "emptyDesc": "Créez un dossier patient pour commencer à enregistrer des bilans d'équilibre.",
+    "balanceScore": "Score d'équilibre",
+    "rehabilitation": "Rééducation",
+    "lastAssessment": "Dernier bilan",
+    "noTrendYet": "Pas encore de tendance",
+    "trendSinceFirst": "Évolution du score d'équilibre depuis le premier bilan",
+    "noAssessments": "Aucun bilan",
+    "units": {
+      "outOf100": "/100",
+      "points": "{value} pts",
+      "years": "{value} ans",
+      "cm": "{value} cm",
+      "kg": "{value} kg",
+      "seconds": "{value} s",
+      "degrees": "{value}°",
+      "percent": "{value} %",
+      "cm2": "{value} cm²"
+    },
+    "backToList": "Retour aux patients",
+    "tabsLabel": "Sections du dossier",
+    "tabs": {
+      "overview": "Vue d'ensemble",
+      "sessions": "Bilans",
+      "rehabilitation": "Rééducation",
+      "reports": "Rapports"
+    },
+    "demoBadge": "Données de démo",
+    "demoBadgeHint": "Patient fictif issu du cabinet de démonstration. Ce n'est pas un dossier clinique réel.",
+    "latestScore": "Dernier score",
+    "edit": "Modifier",
+    "delete": "Supprimer",
+    "overview": {
+      "clinicalProfile": "Profil clinique",
+      "pathology": "Pathologie",
+      "clinicalGoal": "Objectif clinique",
+      "dominantSide": "Côté dominant",
+      "clinicalNotes": "Notes cliniques",
+      "bodyMeasurements": "Mensurations",
+      "height": "Taille",
+      "weight": "Poids",
+      "bmi": "IMC",
+      "rehabSessions": "Séances de rééducation",
+      "noAssessmentsTitle": "Aucun bilan noté pour l'instant",
+      "startFirstAssessment": "Démarrer le premier bilan",
+      "balanceScore": "Score d'équilibre",
+      "postureScore": "Score postural",
+      "boardStability": "Stabilité du plateau",
+      "followUpLine": "Suivi sous {value}",
+      "swayVelocity": "Vitesse d'oscillation (cm/s)"
+    },
+    "sessionsTab": {
+      "title": "Historique des bilans",
+      "summary": "Moyenne {average}/100 · meilleur {best} ({bestDate}) · plus bas {worst} ({worstDate})",
+      "emptyTitle": "Aucun bilan pour l'instant",
+      "emptyDesc": "Les bilans enregistrés apparaîtront ici avec leurs indicateurs.",
+      "startAssessment": "Démarrer un bilan",
+      "download": "Rapport",
+      "columns": {
+        "number": "N°",
+        "date": "Date",
+        "test": "Test",
+        "condition": "Vision",
+        "mode": "Source",
+        "balance": "Équilibre",
+        "posture": "Posture",
+        "boardStability": "Stabilité plateau",
+        "status": "Statut",
+        "report": "PDF"
+      }
+    },
+    "rehabTab": {
+      "title": "Séances de rééducation",
+      "emptyTitle": "Aucune séance de rééducation pour l'instant",
+      "emptyDesc": "Les séances d'exercices réalisées par ce patient apparaîtront ici.",
+      "start": "Démarrer une séance",
+      "score": "Score de l'exercice"
+    },
+    "reportsTab": {
+      "title": "Rapports générés",
+      "emptyTitle": "Aucun rapport pour l'instant",
+      "emptyDesc": "Les rapports apparaissent ici une fois enregistrés depuis une évaluation.",
+      "sessionMissing": "Bilan plus disponible",
+      "open": "Ouvrir",
+      "languages": {
+        "en": "Anglais",
+        "fr": "Français"
+      },
+      "columns": {
+        "code": "Rapport",
+        "generated": "Généré le",
+        "session": "Bilan",
+        "language": "Langue",
+        "action": "PDF"
+      }
+    },
+    "form": {
+      "eyebrow": "Dossier patient",
+      "addTitle": "Ajouter un patient",
+      "editTitle": "Modifier le patient",
+      "codeAssigned": "Un code patient est attribué automatiquement.",
+      "requiredHint": "Les champs marqués d'un * sont obligatoires.",
+      "identity": "Identité",
+      "fullName": "Nom complet",
+      "age": "Âge",
+      "agePlaceholder": "ex. 65",
+      "sex": "Sexe",
+      "choose": "Choisir…",
+      "clinicalProfile": "Profil clinique",
+      "pathology": "Pathologie",
+      "clinicalGoal": "Objectif clinique",
+      "notSpecified": "Non précisé",
+      "dominantSide": "Côté dominant",
+      "bodyMeasurements": "Mensurations",
+      "height": "Taille (cm)",
+      "weight": "Poids (kg)",
+      "heightPlaceholder": "ex. 170",
+      "weightPlaceholder": "ex. 72,5",
+      "clinicalNotes": "Notes cliniques",
+      "clinicalNotesPlaceholder": "Antécédents, précautions, observations…",
+      "cancel": "Annuler",
+      "save": "Enregistrer le patient",
+      "saving": "Enregistrement…",
+      "validation": {
+        "fullNameRequired": "Saisissez le nom complet du patient.",
+        "ageRange": "Saisissez un nombre entier entre {min} et {max}.",
+        "sexRequired": "Choisissez le sexe du patient.",
+        "pathologyRequired": "Choisissez une pathologie.",
+        "heightRange": "Saisissez une taille entre {min} et {max} cm, ou laissez le champ vide.",
+        "weightRange": "Saisissez un poids entre {min} et {max} kg, ou laissez le champ vide.",
+        "fixErrors": "Certains champs sont à corriger avant de pouvoir enregistrer le patient."
+      }
+    },
+    "created": {
+      "title": "Patient créé",
+      "backToList": "Retour à la liste",
+      "viewDossier": "Ouvrir le dossier",
+      "startAssessment": "Démarrer le premier bilan"
+    },
+    "deleteDialog": {
+      "title": "Supprimer {name} ?",
+      "body": "Le dossier du patient ainsi que tous ses bilans, séances de rééducation et l'historique de ses rapports seront définitivement supprimés.",
+      "cancel": "Annuler",
+      "confirm": "Supprimer définitivement",
+      "deleting": "Suppression…"
+    },
+    "patientCount": {
+      "one": "{count} patient",
+      "other": "{count} patients"
+    },
+    "sortBy": "Trier",
+    "sorts": {
+      "recent": "Dernier bilan",
+      "name": "Nom",
+      "score": "Score le plus bas"
+    },
+    "columns": {
+      "patient": "Patient",
+      "condition": "Pathologie",
+      "history": "Historique",
+      "score": "Score",
+      "status": "Statut"
+    },
+    "filterReview": "À revoir",
+    "clearFilters": "Effacer les filtres",
+    "record": {
+      "visitCount": {
+        "one": "{count} visite",
+        "other": "{count} visites"
+      },
+      "rehabCount": {
+        "one": "{count} séance de rééducation",
+        "other": "{count} séances de rééducation"
+      },
+      "openProgress": "Analyse de progression",
+      "timelineLabel": "Visites et séances de rééducation dans le temps",
+      "scoreTitle": "Score d'équilibre par visite",
+      "protocol": "Protocole",
+      "latestVisit": "Dernière visite",
+      "sincePrevious": "Depuis la visite précédente",
+      "quotient": "quotient",
+      "noRomberg": "Enregistrez un essai statique yeux fermés lors de la même visite pour obtenir le quotient.",
+      "recentRehab": "Rééducation récente",
+      "allSessions": "Toutes les séances",
+      "visit": "Visite",
+      "rombergArea": "Romberg (surface)",
+      "source": "Source",
+      "status": "Statut",
+      "openReport": "Ouvrir le rapport",
+      "runCount": {
+        "one": "{count} séance",
+        "other": "{count} séances"
+      },
+      "lastScore": "Dernier score",
+      "date": "Date",
+      "exercise": "Exercice",
+      "level": "Niveau",
+      "duration": "Durée",
+      "success": "Réussite",
+      "score": "Score",
+      "historyTitle": "Visites et entraînement",
+      "lastVisitOn": "Dernière visite le {date}"
+    }
+  },
+  "progressPage": {
+    "selectPatient": "Patient",
+    "searchPlaceholder": "Rechercher un patient",
+    "noMatch": "Aucun patient correspondant",
+    "noPatientsTitle": "Aucun patient pour l'instant",
+    "noPatientsDesc": "Le suivi de progression apparaît dès que des patients ont des bilans enregistrés.",
+    "loading": "Chargement de la progression…",
+    "emptyTitle": "Aucun bilan pour ce patient",
+    "emptyDesc": "La progression est calculée à partir des bilans enregistrés. Enregistrez-en un pour démarrer le suivi.",
+    "latestScore": "Dernier score",
+    "scoreChange": "Écart depuis le premier",
+    "balanceScore": "Score d'équilibre",
+    "averageScore": "Score moyen",
+    "metrics": {
+      "trunkDeviation": "Déviation du tronc",
+      "shoulderAsymmetry": "Asymétrie des épaules",
+      "hipAsymmetry": "Asymétrie du bassin",
+      "bodyCenterDeviation": "Déviation du centre du corps"
+    },
+    "noPostureData": "Aucune donnée posturale webcam : ces indicateurs nécessitent la webcam.",
+    "columns": {
+      "number": "N°",
+      "date": "Date",
+      "test": "Test",
+      "condition": "Vision",
+      "mode": "Source",
+      "score": "Score",
+      "posture": "Posture",
+      "trunk": "Déviation du tronc",
+      "status": "Statut"
+    },
+    "summary": {
+      "title": "Synthèse",
+      "scoreChange": "Évolution du score d'équilibre depuis le premier bilan : {change}.",
+      "trunk": {
+        "stable": "La déviation du tronc est restée stable ({first} à {last})."
+      },
+      "posture": "Dernier score postural : {value}."
+    },
+    "openRecord": "Dossier patient",
+    "latestReference": "Dernier score de référence",
+    "sinceDate": "depuis le {date}",
+    "visits": "Visites",
+    "latestRomberg": "Dernier quotient de Romberg",
+    "noRomberg": "Aucune visite avec un essai yeux ouverts et un essai yeux fermés pour l'instant.",
+    "scoreByProtocol": "Score d'équilibre par protocole",
+    "rombergByVisit": "Quotient de Romberg par visite (surface)",
+    "boardSwayTitle": "Oscillation moyenne du plateau, essai de référence",
+    "noBoardData": "Aucun enregistrement du plateau pour l'instant.",
+    "postureTitle": "Posture, essai de référence",
+    "thresholdsNote": "Zone colorée : sous le seuil indicatif (réglage du prototype, pas une norme clinique validée). Plus bas est meilleur.",
+    "thresholdShort": "Seuil {value}",
+    "swayByVisit": {
+      "title": "Oscillations à chaque visite",
+      "description": "Le trajet du plateau, en statique yeux ouverts, à la même échelle : une forme plus petite indique un patient plus stable. Choisissez une visite pour ouvrir son rapport.",
+      "openReport": "Ouvrir le rapport du {date}"
+    }
+  }
+}

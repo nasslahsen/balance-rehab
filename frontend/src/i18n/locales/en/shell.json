@@ -1,0 +1,26 @@
+{
+  "close": "Close",
+  "save": "Save",
+  "mainNavigation": "Main navigation",
+  "demoModeChip": "Demo data",
+  "offlineSnapshotBody": "You are viewing a read-only snapshot of the demo clinic, dated to today. Start the server (python run.py) to record and save sessions.",
+  "connectionLostTitle": "Connection to the server lost.",
+  "connectionLostBody": "Changes cannot be saved until it is back. Reconnecting automatically…",
+  "backendReconnected": "Server reconnected. Data refreshed.",
+  "loadingData": "Loading clinic data…",
+  "dataLoadFailedTitle": "The clinic data could not be loaded",
+  "dataLoadFailedBody": "The server answered with an error. Check the terminal where python run.py is running, then try again.",
+  "tryAgain": "Try again",
+  "errorBackendOffline": "The server is unreachable, so nothing was saved.",
+  "errorSaveFailed": "The server rejected the request. Nothing was saved.",
+  "clinicianProfileSaved": "Clinician profile saved.",
+  "demoDataReloaded": "Demo clinic reloaded.",
+  "navShort": {
+    "dashboard": "Home",
+    "patients": "Patients",
+    "balanceAssessment": "Assess",
+    "rehabGames": "Rehab",
+    "progressAnalytics": "Progress"
+  },
+  "demoWritableBody": "You are using the online demo with 11 fictional patients. What you record or save stays in this page until you reload it."
+}

@@ -1,0 +1,31 @@
+{
+  "emptyClinicTitle": "Aucun patient pour l'instant",
+  "emptyClinicBody": "Chargez le cabinet de démonstration (11 patients fictifs avec un historique d'évaluations jusqu'à aujourd'hui) ou ajoutez votre premier patient.",
+  "emptyClinicReadOnly": "Le serveur n'est pas démarré : il n'y a encore rien à afficher.",
+  "loadDemoData": "Charger le cabinet de démonstration",
+  "pointsChange": "{value} pts",
+  "dashboardPage": {
+    "greetingMorning": "Bonjour, {name}",
+    "greetingAfternoon": "Bon après-midi, {name}",
+    "greetingEvening": "Bonsoir, {name}",
+    "overview": "Vue d'ensemble",
+    "sinceLastMonth": "depuis le mois dernier",
+    "rehabThisWeek": "Rééducation cette semaine",
+    "averageOutOf100": "moyenne {score}/100",
+    "needsAttention": "À surveiller",
+    "needsAttentionNone": "Aucun patient n'est signalé pour un suivi.",
+    "seeAllNeedingReview": "Voir les {count}",
+    "patientStatus": "Statut des patients",
+    "clinicScore": "Score moyen du cabinet",
+    "rehabWeeks": "Séances de rééducation par semaine",
+    "assessmentsCount": {
+      "one": "{count} bilan",
+      "other": "{count} bilans"
+    },
+    "sessionsCount": {
+      "one": "{count} séance",
+      "other": "{count} séances"
+    },
+    "recentVisits": "Visites récentes"
+  }
+}

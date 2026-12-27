@@ -1,0 +1,215 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: light;
+  /* The section colour; AppShell sets it for each page (layout/pageThemes.js) */
+  --accent: 15 165 150;
+  --accent-ink: 10 117 111;
+  --accent-subtle: 225 245 244;
+  --action: 10 117 111;
+  --action-hover: 8 91 87;
+  background: theme("colors.canvas");
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  margin: 0;
+  min-width: 320px;
+  background: theme("colors.canvas");
+  color: theme("colors.ink.DEFAULT");
+  font-size: 14px;
+  line-height: 20px;
+}
+
+button,
+input,
+textarea,
+select {
+  font: inherit;
+}
+
+/* Numbers align in tables, KPIs and charts */
+table,
+[data-numeric],
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+h1,
+h2,
+h3 {
+  letter-spacing: -0.022em;
+}
+
+/* Accessible focus ring, consistent everywhere */
+:focus-visible {
+  outline: 2px solid theme("colors.accent.DEFAULT");
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
+@layer components {
+  /* Text inputs and selects: 44 px touch targets on phones, 32 px on larger screens */
+  .field {
+    @apply block h-11 w-full rounded-lg border border-line-strong bg-surface px-3 text-sm font-normal normal-case tracking-normal text-ink outline-none transition-colors placeholder:text-ink-disabled sm:h-8;
+  }
+  .field:focus {
+    @apply border-accent ring-[3px] ring-accent/15;
+  }
+  .field:disabled {
+    @apply cursor-not-allowed border-line bg-surface-muted text-ink-disabled;
+  }
+  .field[readonly] {
+    @apply border-line bg-surface-muted;
+  }
+  .field[aria-invalid="true"] {
+    @apply border-status-declining;
+  }
+  textarea.field {
+    @apply h-auto py-2;
+  }
+  .field-label {
+    @apply mb-1 block text-xs font-medium normal-case tracking-normal text-ink-2;
+  }
+}
+
+@layer components {
+  /* A row of choices as on iOS: a grey track, the chosen one on a white pill */
+  .segmented {
+    @apply flex w-fit max-w-full gap-0.5 overflow-x-auto rounded-full bg-[rgb(118_118_128/0.14)] p-[3px];
+  }
+  .segmented > button {
+    @apply h-10 shrink-0 whitespace-nowrap rounded-full px-4 text-sm font-medium text-ink-2 transition-colors hover:text-ink disabled:cursor-default sm:h-8;
+  }
+  .segmented > button[aria-pressed="true"],
+  .segmented > button[aria-selected="true"] {
+    @apply bg-surface font-semibold text-ink shadow-[0_1px_4px_rgba(0,0,0,0.14)];
+  }
+}
+
+/* Slim scrollbars */
+*::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+*::-webkit-scrollbar-thumb {
+  background: theme("colors.line.strong");
+  border-radius: 8px;
+}
+*::-webkit-scrollbar-thumb:hover {
+  background: theme("colors.ink.disabled");
+}
+*::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+
+/* Exercise screens: targets glide between two engine ticks, worlds move slowly behind them */
+.game-glide {
+  transition: transform 110ms linear;
+}
+.game-ring,
+.game-fill {
+  transition: stroke-dasharray 110ms linear, height 110ms linear;
+}
+.game-count {
+  animation: game-count 0.9s ease-out both;
+}
+.game-pop-in {
+  animation: game-pop-in 0.35s cubic-bezier(0.3, 1.5, 0.6, 1) both;
+}
+.game-pulse {
+  animation: game-pulse 1.6s ease-in-out infinite;
+}
+.game-burst-ring {
+  animation: game-burst-ring 0.6s ease-out both;
+}
+.game-spark {
+  animation: game-spark 0.8s cubic-bezier(0.15, 0.7, 0.4, 1) both;
+}
+.game-plus {
+  animation: game-plus 0.9s ease-out both;
+}
+.world-drift {
+  animation: world-drift 26s ease-in-out infinite alternate;
+}
+.world-drift-slow {
+  animation: world-drift 44s ease-in-out infinite alternate-reverse;
+}
+.world-twinkle {
+  animation: world-twinkle 3.2s ease-in-out infinite alternate;
+}
+.world-ripple {
+  animation: world-ripple 5s ease-in-out infinite alternate;
+}
+.world-flow {
+  animation: world-flow 9s linear infinite;
+}
+/* Small pictures of a world, on cards, do not move */
+.world-still * {
+  animation: none !important;
+}
+@keyframes game-count {
+  from { opacity: 0; transform: scale(1.5); }
+  30% { opacity: 1; transform: scale(1); }
+}
+@keyframes game-pop-in {
+  from { opacity: 0; transform: scale(0.3); }
+}
+@keyframes game-pulse {
+  50% { transform: scale(1.12); }
+}
+@keyframes game-burst-ring {
+  to { opacity: 0; transform: scale(3); }
+}
+@keyframes game-spark {
+  from { transform: translate(0, 0) scale(1.2); }
+  60% { opacity: 1; }
+  to { opacity: 0; transform: translate(var(--dx), calc(var(--dy) + 40px)) rotate(200deg) scale(0.5); }
+}
+@keyframes game-plus {
+  from { opacity: 0; transform: translateY(10px); }
+  25% { opacity: 1; }
+  to { opacity: 0; transform: translateY(-70px); }
+}
+@keyframes world-drift {
+  from { transform: translateX(-40px); }
+  to { transform: translateX(50px); }
+}
+@keyframes world-twinkle {
+  to { opacity: 0.15; }
+}
+@keyframes world-ripple {
+  from { transform: translateX(-24px); }
+  to { transform: translateX(24px); }
+}
+@keyframes world-flow {
+  from { transform: translateY(0); }
+  to { transform: translateY(230px); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .game-count,
+  .game-pop-in,
+  .game-pulse,
+  .world-drift,
+  .world-drift-slow,
+  .world-twinkle,
+  .world-ripple,
+  .world-flow {
+    animation: none;
+  }
+  .game-burst {
+    display: none;
+  }
+}
+
+/* On a coloured banner the focus ring takes the text colour, since the section colour would vanish. */
+.on-banner :focus-visible {
+  outline-color: currentColor;
+}

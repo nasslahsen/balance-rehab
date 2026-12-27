@@ -1,0 +1,110 @@
+{
+  "aboutPage": {
+    "name": "BalanceRehab",
+    "logoAlt": "Logo BalanceRehab",
+    "platformTitle": "Prototype à bas coût d'évaluation fonctionnelle de l'équilibre et de rééducation",
+    "intro": "BalanceRehab est un prototype étudiant de génie biomédical. Il vérifie si une webcam et un plateau d'équilibre instrumenté à bas coût peuvent donner aux kinésithérapeutes des mesures d'équilibre utiles et reproductibles, pour une fraction du prix d'une plateforme de force.",
+    "parts": {
+      "webcam": [
+        "Webcam",
+        "Suit la posture dans le navigateur avec MediaPipe."
+      ],
+      "board": [
+        "Plateau d'équilibre",
+        "Quatre capteurs à ultrasons sous le plateau suivent son inclinaison ; un ESP32 transmet les mesures par USB ou Wi-Fi."
+      ],
+      "application": [
+        "Application",
+        "Transforme chaque enregistrement en scores, rapports PDF, exercices de rééducation et suivi de progression."
+      ]
+    },
+    "boardViewer": {
+      "viewLabel": "Vue du plateau",
+      "assembled": "Assemblé",
+      "exploded": "Éclaté",
+      "alt": "Modèle 3D du plateau d'équilibre",
+      "hint": "Faites glisser pour tourner, molette ou pincement pour zoomer",
+      "labels": {
+        "front": "Capteur avant",
+        "rear": "Capteur arrière",
+        "left": "Capteur gauche",
+        "right": "Capteur droit",
+        "esp32": "ESP32"
+      }
+    },
+    "disclaimer": "BalanceRehab est un prototype de recherche à visée pédagogique. Ses indicateurs sont des estimations non validées cliniquement ; ils ne remplacent ni une posturographie certifiée, ni le jugement clinique d'un professionnel, ni un diagnostic.",
+    "workflowTitle": "Parcours",
+    "workflow": [
+      "Patient",
+      "Préparation du bilan",
+      "Acquisition webcam / ESP32",
+      "Calcul des indicateurs",
+      "Résultats",
+      "Rapport PDF",
+      "Rééducation",
+      "Suivi de progression"
+    ],
+    "indicatorsTitle": "Indicateurs du bilan",
+    "scoresTitle": "Scores, de 0 à 100",
+    "scores": [
+      [
+        "Score d'équilibre",
+        "Composite de 0 à 100 des sources enregistrées (posture webcam, stabilité du plateau), selon des pondérations du prototype."
+      ],
+      [
+        "Score postural",
+        "De 0 à 100, à partir des mesures d'alignement webcam (tronc, épaules, bassin, centre du corps)."
+      ],
+      [
+        "Stabilité du plateau",
+        "De 0 à 100, dérivée des oscillations du plateau ; disponible uniquement avec le plateau ESP32."
+      ]
+    ],
+    "measuresTitle": "Mesures",
+    "measures": [
+      [
+        "Oscillation AP",
+        "Approximation antéro-postérieure de l'inclinaison du plateau, en cm ; pas un centre de pression."
+      ],
+      [
+        "Oscillation ML",
+        "Approximation médio-latérale de l'inclinaison du plateau, en cm ; pas un centre de pression."
+      ],
+      [
+        "Vitesse moyenne et surface de l'ellipse à 95 %",
+        "Mesures posturographiques standard (Prieto 1996, Schubert & Kirchner 2014) calculées sur le signal du plateau, en cm/s et cm²."
+      ],
+      [
+        "Quotient de Romberg",
+        "Yeux fermés / yeux ouverts, à partir de deux essais de la même visite ; supérieur à 1 quand la station debout dépend de la vision."
+      ],
+      [
+        "Déviation du tronc",
+        "Inclinaison moyenne du tronc par rapport à la verticale, en degrés (webcam)."
+      ],
+      [
+        "Asymétrie des épaules",
+        "Différence de hauteur entre les épaules, en % de l'image (webcam)."
+      ],
+      [
+        "Asymétrie du bassin",
+        "Différence de hauteur entre les hanches, en % de l'image (webcam)."
+      ]
+    ],
+    "exercisesTitle": "Exercices de rééducation",
+    "teamTitle": "Équipe",
+    "studentsTitle": "Équipe étudiante",
+    "studentRole": "Étudiante en génie biomédical",
+    "team": [
+      "Oumayma NASSLAHSEN",
+      "Nassima ELALAOUI",
+      "Kawtar AIT AZIZ"
+    ],
+    "supervisionTitle": "Encadrement",
+    "supervisorRole": "Encadrement académique",
+    "supervisors": [
+      "Hachem EL YOUSFI ALAOUI",
+      "Hassna KHALFI"
+    ]
+  }
+}

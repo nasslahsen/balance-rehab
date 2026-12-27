@@ -1,0 +1,43 @@
+{
+  "version": 1,
+  "author": "Oumayma Nasslahsen, Nassima Elalaoui, Kawtar Ait Aziz",
+  "editor": "wokwi",
+  "parts": [
+    { "type": "wokwi-esp32-devkit-v1", "id": "esp", "top": 0, "left": 0, "attrs": {} },
+    { "type": "wokwi-hc-sr04", "id": "front", "top": -230, "left": -33, "attrs": { "distance": "9.8" } },
+    { "type": "wokwi-hc-sr04", "id": "rear", "top": 330, "left": -33, "rotate": 180, "attrs": { "distance": "10.4" } },
+    { "type": "wokwi-hc-sr04", "id": "left", "top": 30, "left": -360, "attrs": { "distance": "10.1" } },
+    { "type": "wokwi-hc-sr04", "id": "right", "top": 30, "left": 260, "attrs": { "distance": "9.6" } },
+    { "type": "wokwi-analog-joystick", "id": "tilt", "top": 270, "left": 330, "attrs": {} },
+    { "type": "wokwi-text", "id": "labelFront", "top": -262, "left": 20, "attrs": { "text": "FRONT" } },
+    { "type": "wokwi-text", "id": "labelRear", "top": 365, "left": -125, "attrs": { "text": "REAR" } },
+    { "type": "wokwi-text", "id": "labelLeft", "top": -2, "left": -300, "attrs": { "text": "LEFT" } },
+    { "type": "wokwi-text", "id": "labelRight", "top": -2, "left": 318, "attrs": { "text": "RIGHT" } },
+    { "type": "wokwi-text", "id": "labelTilt", "top": 240, "left": 360, "attrs": { "text": "TILT" } }
+  ],
+  "connections": [
+    [ "esp:TX0", "$serialMonitor:RX", "", [] ],
+    [ "esp:RX0", "$serialMonitor:TX", "", [] ],
+    [ "esp:D5", "front:TRIG", "green", ["h31.7", "v-201.3", "h-84.7", "v-25.5"] ],
+    [ "esp:D18", "front:ECHO", "blue", ["h23.7", "v-181.7", "h-66.7", "v-35.5"] ],
+    [ "esp:VIN", "front:VCC", "red", ["h-35", "v-278.5", "h68.3", "v-15.5"] ],
+    [ "esp:GND.2", "front:GND", "black", ["h-25", "v-229", "h88.3", "v-55.5"] ],
+    [ "esp:TX2", "rear:TRIG", "green", ["h31.7", "v199", "h-77.3", "v29.5"] ],
+    [ "esp:RX2", "rear:ECHO", "blue", ["h23.7", "v179.2", "h-79.3", "v39.5"] ],
+    [ "esp:VIN", "rear:VCC", "red", ["h-35", "v151.5", "h95.7", "v19.5"] ],
+    [ "esp:GND.2", "rear:GND", "black", ["h-25", "v131", "h55.7", "v49.5"] ],
+    [ "esp:D19", "left:TRIG", "green", ["h15.7", "v-142.2", "h-292", "v230", "h-103.7", "v-35.5"] ],
+    [ "esp:D21", "left:ECHO", "blue", ["h7.7", "v-122.9", "h-274", "v210", "h-103.7", "v-25.5"] ],
+    [ "esp:VIN", "left:VCC", "red", ["h-35", "v31.5", "h-258.7", "v-65.5"] ],
+    [ "esp:GND.2", "left:GND", "black", ["h-25", "v26", "h-238.7", "v-50.5"] ],
+    [ "esp:D23", "right:TRIG", "green", ["h133.7", "v136", "h106.3", "v-35.5"] ],
+    [ "esp:D22", "right:ECHO", "blue", ["h123.7", "v136", "h126.3", "v-45.5"] ],
+    [ "esp:VIN", "right:VCC", "red", ["h-35", "v66.5", "h361.3", "v-100.5"] ],
+    [ "esp:GND.1", "right:GND", "black", ["h260", "v-24.5"] ],
+    [ "esp:D34", "tilt:VERT", "orange", ["h-65", "v396.9", "h432.6", "v-64.2"] ],
+    [ "esp:D35", "tilt:HORZ", "violet", ["h-55", "v377.1", "h432.2", "v-54.2"] ],
+    [ "esp:3V3", "tilt:VCC", "red", ["h58.7", "v271.5", "h203", "v-44.2"] ],
+    [ "esp:GND.1", "tilt:GND", "black", ["h68.7", "v311", "h231.4", "v-74.2"] ]
+  ],
+  "dependencies": {}
+}

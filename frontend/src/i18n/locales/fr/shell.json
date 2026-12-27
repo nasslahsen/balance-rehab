@@ -1,0 +1,26 @@
+{
+  "close": "Fermer",
+  "save": "Enregistrer",
+  "mainNavigation": "Navigation principale",
+  "demoModeChip": "Données démo",
+  "offlineSnapshotBody": "Vous consultez un instantané en lecture seule du cabinet de démonstration, daté d'aujourd'hui. Lancez le serveur (python run.py) pour enregistrer des séances.",
+  "connectionLostTitle": "Connexion au serveur perdue.",
+  "connectionLostBody": "Les modifications ne peuvent pas être enregistrées tant qu'elle n'est pas rétablie. Reconnexion automatique…",
+  "backendReconnected": "Serveur reconnecté. Données actualisées.",
+  "loadingData": "Chargement des données du cabinet…",
+  "dataLoadFailedTitle": "Les données du cabinet n'ont pas pu être chargées",
+  "dataLoadFailedBody": "Le serveur a répondu par une erreur. Vérifiez le terminal où python run.py est lancé, puis réessayez.",
+  "tryAgain": "Réessayer",
+  "errorBackendOffline": "Le serveur est injoignable : rien n'a été enregistré.",
+  "errorSaveFailed": "Le serveur a refusé la requête : rien n'a été enregistré.",
+  "clinicianProfileSaved": "Profil du praticien enregistré.",
+  "demoDataReloaded": "Cabinet de démonstration rechargé.",
+  "navShort": {
+    "dashboard": "Accueil",
+    "patients": "Patients",
+    "balanceAssessment": "Bilan",
+    "rehabGames": "Rééduc.",
+    "progressAnalytics": "Suivi"
+  },
+  "demoWritableBody": "Vous utilisez la démo en ligne avec 11 patients fictifs. Ce que vous enregistrez reste dans cette page jusqu’à son rechargement."
+}

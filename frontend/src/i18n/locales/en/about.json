@@ -1,0 +1,110 @@
+{
+  "aboutPage": {
+    "name": "BalanceRehab",
+    "logoAlt": "BalanceRehab logo",
+    "platformTitle": "Low-cost functional balance assessment and rehabilitation prototype",
+    "intro": "BalanceRehab is a student biomedical-engineering prototype. It tests whether a webcam and a low-cost instrumented balance board can give physiotherapists useful, repeatable balance measures, at a fraction of the price of a force platform.",
+    "parts": {
+      "webcam": [
+        "Webcam",
+        "Tracks posture in the browser with MediaPipe."
+      ],
+      "board": [
+        "Balance board",
+        "Four ultrasonic sensors under the plate follow its tilt; an ESP32 sends the readings over USB or Wi-Fi."
+      ],
+      "application": [
+        "Application",
+        "Turns each recording into scores, PDF reports, rehabilitation exercises and progress over time."
+      ]
+    },
+    "boardViewer": {
+      "viewLabel": "Board view",
+      "assembled": "Assembled",
+      "exploded": "Exploded",
+      "alt": "3D model of the balance board",
+      "hint": "Drag to turn, scroll or pinch to zoom",
+      "labels": {
+        "front": "Front sensor",
+        "rear": "Rear sensor",
+        "left": "Left sensor",
+        "right": "Right sensor",
+        "esp32": "ESP32"
+      }
+    },
+    "disclaimer": "BalanceRehab is an educational research prototype. Its indicators are estimates that have not been clinically validated; they do not replace certified posturography, professional clinical judgement or diagnosis.",
+    "workflowTitle": "Workflow",
+    "workflow": [
+      "Patient",
+      "Assessment set-up",
+      "Webcam / ESP32 acquisition",
+      "Indicator computation",
+      "Results",
+      "PDF report",
+      "Rehabilitation",
+      "Progress tracking"
+    ],
+    "indicatorsTitle": "Assessment indicators",
+    "scoresTitle": "Scores, 0 to 100",
+    "scores": [
+      [
+        "Balance score",
+        "0–100 composite of the sources that were recorded (webcam posture, board stability), with prototype weightings."
+      ],
+      [
+        "Posture score",
+        "0–100 from webcam alignment measures (trunk, shoulders, hips, body centre)."
+      ],
+      [
+        "Board stability",
+        "0–100 derived from board sway; only available with the ESP32 board."
+      ]
+    ],
+    "measuresTitle": "Measures",
+    "measures": [
+      [
+        "AP sway",
+        "Anterior-posterior board-tilt proxy in cm, not a centre of pressure."
+      ],
+      [
+        "ML sway",
+        "Medial-lateral board-tilt proxy in cm, not a centre of pressure."
+      ],
+      [
+        "Mean sway velocity and 95% ellipse area",
+        "Standard posturography measures (Prieto 1996, Schubert & Kirchner 2014) computed on the board signal, in cm/s and cm²."
+      ],
+      [
+        "Romberg quotient",
+        "Eyes closed / eyes open, from two trials of the same visit; above 1 when standing relies on vision."
+      ],
+      [
+        "Trunk deviation",
+        "Mean trunk inclination from vertical, in degrees (webcam)."
+      ],
+      [
+        "Shoulder asymmetry",
+        "Height difference between shoulders, in % of the image (webcam)."
+      ],
+      [
+        "Hip asymmetry",
+        "Height difference between hips, in % of the image (webcam)."
+      ]
+    ],
+    "exercisesTitle": "Rehabilitation exercises",
+    "teamTitle": "Team",
+    "studentsTitle": "Students",
+    "studentRole": "Biomedical engineering student",
+    "team": [
+      "Oumayma NASSLAHSEN",
+      "Nassima ELALAOUI",
+      "Kawtar AIT AZIZ"
+    ],
+    "supervisionTitle": "Academic supervision",
+    "supervisorRole": "Academic supervisor",
+    "supervisors": [
+      "Hachem EL YOUSFI ALAOUI",
+      "Hassna KHALFI"
+    ]
+  }
+}

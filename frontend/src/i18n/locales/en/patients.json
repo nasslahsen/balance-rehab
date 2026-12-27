@@ -1,0 +1,271 @@
+{
+  "patientsPage": {
+    "addPatient": "Add patient",
+    "readOnly": "Read-only: the server is not reachable, so patients cannot be added, edited or deleted.",
+    "searchPlaceholder": "Search patients",
+    "statusFilter": "Filter by status",
+    "filterAll": "All",
+    "noMatchTitle": "No matching patient",
+    "emptyTitle": "No patients yet",
+    "emptyDesc": "Create a patient record to start recording balance assessments.",
+    "balanceScore": "Balance score",
+    "rehabilitation": "Rehabilitation",
+    "lastAssessment": "Last assessment",
+    "noTrendYet": "No trend yet",
+    "trendSinceFirst": "Change in balance score since the first assessment",
+    "noAssessments": "No assessments",
+    "units": {
+      "outOf100": "/100",
+      "points": "{value} pts",
+      "years": "{value} years",
+      "cm": "{value} cm",
+      "kg": "{value} kg",
+      "seconds": "{value} s",
+      "degrees": "{value}°",
+      "percent": "{value}%",
+      "cm2": "{value} cm²"
+    },
+    "backToList": "Back to patients",
+    "tabsLabel": "Record sections",
+    "tabs": {
+      "overview": "Overview",
+      "sessions": "Assessments",
+      "rehabilitation": "Rehabilitation",
+      "reports": "Reports"
+    },
+    "demoBadge": "Demo data",
+    "demoBadgeHint": "Fictional patient from the demo clinic. Not a real clinical record.",
+    "latestScore": "Latest score",
+    "edit": "Edit",
+    "delete": "Delete",
+    "overview": {
+      "clinicalProfile": "Clinical profile",
+      "pathology": "Pathology",
+      "clinicalGoal": "Clinical goal",
+      "dominantSide": "Dominant side",
+      "clinicalNotes": "Clinical notes",
+      "bodyMeasurements": "Body measurements",
+      "height": "Height",
+      "weight": "Weight",
+      "bmi": "BMI",
+      "rehabSessions": "Rehab sessions",
+      "noAssessmentsTitle": "No scored assessment yet",
+      "startFirstAssessment": "Start the first assessment",
+      "balanceScore": "Balance score",
+      "postureScore": "Posture score",
+      "boardStability": "Board stability",
+      "followUpLine": "Follow-up below {value}",
+      "swayVelocity": "Sway velocity (cm/s)"
+    },
+    "sessionsTab": {
+      "title": "Assessment history",
+      "summary": "Average {average}/100 · best {best} ({bestDate}) · lowest {worst} ({worstDate})",
+      "emptyTitle": "No assessments yet",
+      "emptyDesc": "Recorded assessments will be listed here with their indicators.",
+      "startAssessment": "Start an assessment",
+      "download": "Report",
+      "columns": {
+        "number": "#",
+        "date": "Date",
+        "test": "Test",
+        "condition": "Vision",
+        "mode": "Source",
+        "balance": "Balance",
+        "posture": "Posture",
+        "boardStability": "Board stability",
+        "status": "Status",
+        "report": "PDF"
+      }
+    },
+    "rehabTab": {
+      "title": "Rehabilitation sessions",
+      "emptyTitle": "No rehabilitation sessions yet",
+      "emptyDesc": "Exercise sessions played by this patient will appear here.",
+      "start": "Start a rehab session",
+      "score": "Exercise score"
+    },
+    "reportsTab": {
+      "title": "Generated reports",
+      "emptyTitle": "No reports yet",
+      "emptyDesc": "Reports appear here once one has been saved from an assessment.",
+      "sessionMissing": "Assessment no longer available",
+      "open": "Open",
+      "languages": {
+        "en": "English",
+        "fr": "French"
+      },
+      "columns": {
+        "code": "Report",
+        "generated": "Generated",
+        "session": "Assessment",
+        "language": "Language",
+        "action": "PDF"
+      }
+    },
+    "form": {
+      "eyebrow": "Patient record",
+      "addTitle": "Add patient",
+      "editTitle": "Edit patient",
+      "codeAssigned": "A patient code is assigned automatically.",
+      "requiredHint": "Fields marked * are required.",
+      "identity": "Identity",
+      "fullName": "Full name",
+      "age": "Age",
+      "agePlaceholder": "e.g. 65",
+      "sex": "Sex",
+      "choose": "Choose…",
+      "clinicalProfile": "Clinical profile",
+      "pathology": "Pathology",
+      "clinicalGoal": "Clinical goal",
+      "notSpecified": "Not specified",
+      "dominantSide": "Dominant side",
+      "bodyMeasurements": "Body measurements",
+      "height": "Height (cm)",
+      "weight": "Weight (kg)",
+      "heightPlaceholder": "e.g. 170",
+      "weightPlaceholder": "e.g. 72.5",
+      "clinicalNotes": "Clinical notes",
+      "clinicalNotesPlaceholder": "History, precautions, observations…",
+      "cancel": "Cancel",
+      "save": "Save patient",
+      "saving": "Saving…",
+      "validation": {
+        "fullNameRequired": "Enter the patient's full name.",
+        "ageRange": "Enter a whole number between {min} and {max}.",
+        "sexRequired": "Choose the patient's sex.",
+        "pathologyRequired": "Choose a pathology.",
+        "heightRange": "Enter a height between {min} and {max} cm, or leave it empty.",
+        "weightRange": "Enter a weight between {min} and {max} kg, or leave it empty.",
+        "fixErrors": "Some fields need attention before the patient can be saved."
+      }
+    },
+    "created": {
+      "title": "Patient created",
+      "backToList": "Back to list",
+      "viewDossier": "Patient record",
+      "startAssessment": "Start first assessment"
+    },
+    "deleteDialog": {
+      "title": "Delete {name}?",
+      "body": "The patient record and all of its assessments, rehabilitation sessions and report history will be permanently deleted.",
+      "cancel": "Cancel",
+      "confirm": "Delete permanently",
+      "deleting": "Deleting…"
+    },
+    "patientCount": {
+      "one": "{count} patient",
+      "other": "{count} patients"
+    },
+    "sortBy": "Sort",
+    "sorts": {
+      "recent": "Last assessment",
+      "name": "Name",
+      "score": "Lowest score"
+    },
+    "columns": {
+      "patient": "Patient",
+      "condition": "Condition",
+      "history": "History",
+      "score": "Score",
+      "status": "Status"
+    },
+    "filterReview": "Needs review",
+    "clearFilters": "Clear filters",
+    "record": {
+      "visitCount": {
+        "one": "{count} visit",
+        "other": "{count} visits"
+      },
+      "rehabCount": {
+        "one": "{count} rehab session",
+        "other": "{count} rehab sessions"
+      },
+      "openProgress": "Progress analytics",
+      "timelineLabel": "Visits and rehabilitation sessions over time",
+      "scoreTitle": "Balance score by visit",
+      "protocol": "Protocol",
+      "latestVisit": "Latest visit",
+      "sincePrevious": "Since the previous visit",
+      "quotient": "quotient",
+      "noRomberg": "Record a static eyes-closed trial at the same visit to get the quotient.",
+      "recentRehab": "Recent rehabilitation",
+      "allSessions": "All sessions",
+      "visit": "Visit",
+      "rombergArea": "Romberg (area)",
+      "source": "Source",
+      "status": "Status",
+      "openReport": "Open report",
+      "runCount": {
+        "one": "{count} run",
+        "other": "{count} runs"
+      },
+      "lastScore": "Last score",
+      "date": "Date",
+      "exercise": "Exercise",
+      "level": "Level",
+      "duration": "Duration",
+      "success": "Success",
+      "score": "Score",
+      "historyTitle": "Visits and training",
+      "lastVisitOn": "Last visit {date}"
+    }
+  },
+  "progressPage": {
+    "selectPatient": "Patient",
+    "searchPlaceholder": "Search a patient",
+    "noMatch": "No matching patient",
+    "noPatientsTitle": "No patients yet",
+    "noPatientsDesc": "Progress analytics appear once patients have recorded assessments.",
+    "loading": "Loading progress…",
+    "emptyTitle": "No assessments for this patient",
+    "emptyDesc": "Progress is computed from saved assessments. Record one to start the follow-up.",
+    "latestScore": "Latest score",
+    "scoreChange": "Change since first",
+    "balanceScore": "Balance score",
+    "averageScore": "Average score",
+    "metrics": {
+      "trunkDeviation": "Trunk deviation",
+      "shoulderAsymmetry": "Shoulder asymmetry",
+      "hipAsymmetry": "Hip asymmetry",
+      "bodyCenterDeviation": "Body-centre deviation"
+    },
+    "noPostureData": "No webcam posture data: these indicators need the webcam.",
+    "columns": {
+      "number": "#",
+      "date": "Date",
+      "test": "Test",
+      "condition": "Vision",
+      "mode": "Source",
+      "score": "Score",
+      "posture": "Posture",
+      "trunk": "Trunk deviation",
+      "status": "Status"
+    },
+    "summary": {
+      "title": "Summary",
+      "scoreChange": "Balance score change since the first assessment: {change}.",
+      "trunk": {
+        "stable": "Trunk deviation remained stable ({first} to {last})."
+      },
+      "posture": "Latest posture score: {value}."
+    },
+    "openRecord": "Patient record",
+    "latestReference": "Latest reference score",
+    "sinceDate": "since {date}",
+    "visits": "Visits",
+    "latestRomberg": "Latest Romberg quotient",
+    "noRomberg": "No visit with both eyes-open and eyes-closed trials yet.",
+    "scoreByProtocol": "Balance score by protocol",
+    "rombergByVisit": "Romberg quotient by visit (area)",
+    "boardSwayTitle": "Mean board sway, reference trial",
+    "noBoardData": "No board recording yet.",
+    "postureTitle": "Posture, reference trial",
+    "thresholdsNote": "Shaded: under the indicative threshold (prototype setting, not a validated clinical norm). Lower is better.",
+    "thresholdShort": "Threshold {value}",
+    "swayByVisit": {
+      "title": "Sway at each visit",
+      "description": "The path of the board, static with eyes open, all at one scale: a smaller shape is a steadier patient. Select a visit to open its report.",
+      "openReport": "Open the report of {date}"
+    }
+  }
+}

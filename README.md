@@ -24,13 +24,11 @@ It works with a webcam and a board with four sensors.
 
 </div>
 
-<!-- WHY: two or three sentences from Oumayma go here. Why this project? -->
-
 <a href="https://balance-rehab.oumayma.workers.dev"><img src="docs/images/demo.webp" width="100%" alt="One visit in the app: the dashboard, a balance trial drawn live, its review, a balloon game, the sway at each of eight visits and the PDF report open in the app"></a>
 
 After a stroke, a vestibular disorder or an ankle injury, balance is often scored by eye. Machines that
-measure it cost thousands of euros. With BalanceRehab we get numbers to compare from one visit to
-the next, using a webcam and a wooden board.
+measure it cost thousands of euros. BalanceRehab gives numbers to compare from one visit to the next,
+with a webcam and a wooden board.
 
 > [!IMPORTANT]
 > This is a research prototype and it is not approved as a medical device. The patients shown here are
@@ -42,7 +40,8 @@ the next, using a webcam and a wooden board.
 
 Google's MediaPipe finds 33 points on the body and 21 on each hand, inside the browser. There is nothing to
 wear, and the video never leaves the computer. The app turns the points into a posture score and into the
-moves of the games. The person in the picture is AI-generated, but the points and numbers are what MediaPipe really found.
+moves of the games. The person in the picture is AI-generated, but the points and numbers are what
+MediaPipe really found.
 
 ## Progress from visit to visit
 
@@ -116,8 +115,8 @@ Every formula is written down with its source: [methods and formulas](docs/metho
 | Body tracking | MediaPipe Holistic, in the browser |
 | Server | FastAPI, SQLAlchemy, SQLite, scikit-learn |
 | Board | ESP32, four HC-SR04 ultrasonic sensors, USB or Wi-Fi (MQTT), Wokwi, CadQuery |
+| Website | HTML and Three.js, hosted on Cloudflare |
 | Tests | pytest, Vitest, ESLint, GitHub Actions |
-| Website | [HTML and Three.js](https://balance-rehab.oumayma.workers.dev), hosted on Cloudflare |
 
 ## Is it correct?
 
@@ -184,6 +183,6 @@ Without `g++` and `mosquitto`, the Wi-Fi tests are skipped.
 
 Made by **Oumayma Nasslahsen**, **Nassima Elalaoui** and **Kawtar Ait Aziz**, biomedical engineering
 students at the École Supérieure Mohammed VI d’Ingénieurs en Sciences de la Santé, Rabat. Supervised
-by **Hachem El Yousfi Alaoui** and **Hassna Khalfi**.
+by **Pr. Hachem El Yousfi Alaoui** and **Pr. Hassna Khalfi**.
 
 The code is under the [MIT License](LICENSE).

@@ -147,6 +147,6 @@ function People({ title, names, role }) {
 }
 
 function initials(name) {
-  const words = name.split(/\s+/);
+  const words = name.replace(/^Pr\. /, '').split(/\s+/);
   return `${words[0][0]}${words[words.length - 1][0]}`.toUpperCase();
 }

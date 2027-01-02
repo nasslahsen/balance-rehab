@@ -9,7 +9,7 @@ import { Bursts, cloud, dice, glow, paint, skyTexture, solid } from "../game3d/k
 import { THICK, pancake, topping } from "../game3d/pancakeTower.js";
 import { crowdPosture } from "../game3d/postures.js";
 import { crowd } from "../game3d/stands.js";
-import { Tabby } from "../game3d/tabby.js";
+import { POSES, Tabby } from "../game3d/tabby.js";
 import { standings } from "./partyGame.js";
 
 // The stage of the party in 3D, where everyone meets and the pancakes are handed out. Like GameStage
@@ -20,6 +20,7 @@ const MOST = 40;
 const CAST = [{ ...PEOPLE[0], tail: "low", shirt: "#FF7A45", block: "#FF7A45" }, { ...PEOPLE[1], block: "#FFC93C", top: 0.36 }, { ...PEOPLE[7], block: "#2FA58E" }, { ...PEOPLE[2], block: "#8B7BE8" }];
 // The others, who come to watch.
 const FRIENDS = [[-3.45, -0.9, 5], [-2.55, -1.2, 9], [-1.22, -1.3, 6], [1.22, -1.3, 4], [2.55, -1.2, 8], [3.45, -0.9, 3]];
+const HABITS = ["stare", "stretch", "wash", "lounge", "yarn", "loaf", "pounce", "belly", "box", "tongue"];
 const clamp01 = (value) => MathUtils.clamp(value, 0, 1);
 const ease = (share) => share * share * (3 - 2 * share);
 
@@ -228,8 +229,10 @@ export class PartyStage {
     this.host.object.scale.setScalar(1.05);
     this.host.object.position.set(0, 0.02, 1.1);
     this.host.object.rotation.set(0, 0, 0);
-    const blink = time % 8;
-    this.host.pose(blink < 3 ? { mood: "open", wave: Math.abs(Math.sin(blink * 2.1)) } : blink < 6 ? { mood: "stare" } : { mood: "bliss" }, time);
+    // He says hello, then does as he likes.
+    const moment = time % 41;
+    const wave = Math.abs(Math.sin(moment * 2.1));
+    this.host.pose(moment < 3 ? { ...POSES.hello, wave } : POSES[HABITS[Math.floor((moment - 3) / 3.8)]], time);
     // The panel covers the left of a wide screen, and nearly all of a narrow one.
     const wide = this.camera.aspect > 1.3;
     return { target: new Vector3(wide ? -2 : 0, narrow ? 0.4 : 0.95, 0), from: new Vector3(Math.sin(time * 0.2) * 0.4, 1.1, 13.2), calm: 0.8 };
@@ -314,7 +317,9 @@ export class PartyStage {
     host.object.scale.setScalar(narrow ? 0.95 : 1.2);
     host.object.position.set(narrow ? 0 : -2.95, 0.02, narrow ? 1.5 : 0.35);
     host.object.rotation.set(0, narrow ? 0 : 0.42, 0);
-    host.pose(!known ? { mood: "open", turn: 0.2 } : yours === 0 ? { mood: "bliss", wave: 1, hop: Math.abs(Math.sin(time * 6)) * 0.4 } : yours === 3 ? { mood: "open", tongue: true, turn: 0.2 } : { mood: "stare" }, time);
+    // He shows the blocks, then what he thinks of the patient's place.
+    const verdict = [{ ...POSES.cheer, hop: Math.abs(Math.sin(time * 6)) * 0.4 }, POSES.wow, POSES.tongue, final ? POSES.nap : POSES.hide][yours];
+    host.pose(known ? verdict : { ...POSES.point, point: narrow ? 0 : -1, turn: 0.3 }, time);
     const near = final ? 1.16 : 1;
     // On a narrow screen the panel takes the lower half.
     const low = narrow ? (final ? 2.1 : 0.9) : 0;

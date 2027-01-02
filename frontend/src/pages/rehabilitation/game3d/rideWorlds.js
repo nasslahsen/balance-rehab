@@ -76,7 +76,7 @@ export const RIDE_WORLDS = {
       return (state) => {
         if (state.view?.kind !== "course") return;
         if (!built) build(state.view);
-        ride(state.time);
+        ride(state);
         snacks(state.view, state.time, state.dt);
         ahead(state.view);
         follow(state);

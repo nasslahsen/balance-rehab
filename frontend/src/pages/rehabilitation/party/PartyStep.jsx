@@ -1,9 +1,16 @@
 import { useEffect, useMemo, useState } from "react";
 import { ArrowRight, Camera, Clock, Play, Save, Trophy } from "lucide-react";
 
+import baker from "../../../assets/party/cat-baker.webp";
+import balloon from "../../../assets/party/cat-balloon.webp";
 import bliss from "../../../assets/party/cat-bliss.webp";
-import hello from "../../../assets/party/cat-hello.webp";
-import tongue from "../../../assets/party/cat-tongue.webp";
+import cook from "../../../assets/party/cat-cook.webp";
+import cruise from "../../../assets/party/cat-cruise.webp";
+import drummer from "../../../assets/party/cat-drummer.webp";
+import explorer from "../../../assets/party/cat-explorer.webp";
+import gym from "../../../assets/party/cat-gym.webp";
+import sailor from "../../../assets/party/cat-sailor.webp";
+import winter from "../../../assets/party/cat-winter.webp";
 import { formatNumber } from "../../../i18n/format.js";
 import { interpolate, plural } from "../../../i18n/index.js";
 import { EXERCISE_IDS, exerciseMeta } from "../exerciseCatalog.js";
@@ -18,6 +25,18 @@ import { RacerFace } from "./RacerFace.jsx";
 import { RaceTrack } from "./RaceTrack.jsx";
 
 const FINISH_MS = 1500;
+// How Silver is dressed to announce each game, and how tall the picture is beside the others.
+const SILVER = {
+  stability_challenge: [cook, 1.11],
+  weight_shift_trainer: [winter, 1.06],
+  path_following: [baker, 1.09],
+  balance_maze: [cruise, 0.83],
+  reach_touch: [drummer, 1.09],
+  balloon_pop: [balloon, 1],
+  squat_trainer: [gym, 1],
+  single_leg_balance: [explorer, 1.04],
+  obstacle_avoidance: [sailor, 1.04],
+};
 
 function BigButton({ tone = "main", className = "", ...props }) {
   const look = tone === "main" ? "bg-accent text-on-accent border-white hover:bg-accent-hover" : "bg-white text-ink border-play-frame hover:bg-surface-muted";
@@ -219,12 +238,13 @@ function HowTo({ t, plan, round, rounds, onPlay, onLater }) {
   const meta = exerciseMeta(plan.gameType);
   const Icon = meta.icon;
   const game = text.games[plan.gameType];
+  const [silver, tall] = SILVER[plan.gameType];
   return (
     <div key={plan.gameType} className="party-rays absolute inset-0 z-10 overflow-y-auto" style={{ "--from": meta.from, "--to": meta.to }}>
       <div className="mx-auto flex min-h-full max-w-6xl flex-col justify-center gap-5 px-4 pb-6 pt-16 lg:flex-row lg:items-center lg:gap-10 lg:px-8">
         <div className="game-pop-in relative lg:flex-1">
           <WorldPicture exerciseId={plan.gameType} loading="eager" className="aspect-[16/10] max-h-[34dvh] w-full -rotate-2 rounded-[32px] border-8 border-white shadow-card lg:max-h-none" />
-          <img src={round % 2 ? hello : tongue} alt={text.host} className="absolute -bottom-8 -right-1 h-32 w-auto sm:-right-6 sm:h-52 lg:-bottom-14 lg:h-64" />
+          <img src={silver} alt={text.host} style={{ "--tall": tall }} className="absolute -bottom-8 -right-1 h-[calc(8rem*var(--tall))] w-auto sm:-right-6 sm:h-[calc(13rem*var(--tall))] lg:-bottom-14 lg:h-[calc(16rem*var(--tall))]" />
         </div>
         <div className="lg:flex-1">
           <p className="inline-block rounded-full bg-white px-4 py-1 text-base font-extrabold">{interpolate(text.miniGame, { round, rounds })}</p>

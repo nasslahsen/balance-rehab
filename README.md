@@ -53,16 +53,19 @@ from 312 to 32 cm², and the score from 54 to 83 out of 100.
 
 ## Nine games that follow the body
 
-<img src="docs/images/games.webp" width="100%" alt="The nine games being played: balloon pop, reach and touch, squat, path following, balance maze, weight shift, stillness, single-leg balance and obstacle avoidance">
+<img src="docs/images/games.webp" width="100%" alt="The nine games being played with Silver the cat: a pancake tower to balance, an iceberg to tip, foam walls to fit through, a crocodile to avoid, a cake to ice, a robot vacuum to steer, a drum band, balloons and a river">
 
 The character copies every move of the patient. The app suggests games from the last test, and a harder
 level after two good runs.
 
 | | Left | Middle | Right |
 |:--|:--|:--|:--|
-| Top | Balloon pop | Reach and touch | Squat |
-| Middle | Path following | Balance maze | Weight shift |
-| Bottom | Stillness | Single-leg balance | Obstacle avoidance |
+| Top | Pancake tower (stillness) | Penguin lunch (weight shift) | Foam walls (squat) |
+| Middle | Hungry crocodile (one leg) | Crumb hunt (maze) | Ice the cake (path) |
+| Bottom | Drum band (reach) | Balloon fair (reaction) | River gates (obstacles) |
+
+Silver the cat is the host: he greets the patient, cheers for every success and encourages when one takes
+a while. The Pancake Party plays several games in a row, in an order chosen first.
 
 ## The PDF report
 
@@ -123,7 +126,7 @@ Every formula is written down with its source: [methods and formulas](docs/metho
 | Tested | How |
 |:--|:--|
 | Server | 81 automatic tests |
-| App | 204 automatic tests |
+| App | 216 automatic tests |
 | Board firmware | Compiled for the ESP32, and run on a computer through a real MQTT broker |
 
 The board measures its own tilt. A force platform measures the centre of pressure, and we have not compared

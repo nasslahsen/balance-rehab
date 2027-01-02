@@ -60,11 +60,17 @@ Nine exercises (stillness, weight shift, path following, reaching, squats and mo
 pose tracking in the browser, at three difficulty levels. Two runs in a row at 78 or more suggest the
 next level up.
 
-Each exercise plays in its own illustrated world. A drawn player mirrors the patient, hands included,
-while the camera image with the tracked skeleton stays in the corner; one button enlarges it. Any
-exercise can also run as a simulation, with a scripted patient in the same corner.
+Each exercise is a small 3D game: stand still and a tower of pancakes grows on your head, lean and an
+iceberg tips the penguins towards their fish, squat and you fit through a foam wall. The player moves
+like the patient, and Silver the cat greets, cheers and encourages from the corner. One button shows
+the camera image with the tracked skeleton. Any exercise can also run as a simulation, with a scripted
+patient.
 
-<p align="center"><img src="screenshots/08-games.png" width="100%" alt="The nine exercises in play: balloon pop, reach and touch, squat, path following, balance maze, weight shift, stillness, single-leg balance and obstacle avoidance"></p>
+In the Pancake Party, several games are played in a row against three rivals. The games and their order
+are chosen first, every round ends with the results, and the last one with a podium. Each game is an
+ordinary run, with the same measures, and can be saved to the patient's record.
+
+<p align="center"><img src="screenshots/08-games.png" width="100%" alt="The nine games being played with Silver the cat: a pancake tower to balance, an iceberg to tip, foam walls to fit through, a crocodile to avoid, a cake to ice, a robot vacuum to steer, a drum band, balloons and a river"></p>
 <p align="center"><sub>Played here by the scripted body the app uses for demos and tests.</sub></p>
 
 <p align="center"><img src="screenshots/07-exercise-in-play.png" width="90%" alt="Controlled stillness exercise: MediaPipe skeleton tracked on a person standing on the balance board, body centre held inside the target circle"></p>

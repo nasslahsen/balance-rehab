@@ -68,13 +68,13 @@ export function MotionOverlay({ copy, plan, cameraUnavailable, cameraReason, pha
 
   if (phase === "countdown") {
     return (
-      <Panel tone="bg-stage/25">
-        <div className="w-full max-w-sm rounded-[28px] bg-white px-8 py-8 text-ink shadow-card">
-          <p className="text-sm font-semibold text-ink-2">{copy.training.getReady}</p>
-          <p key={countdown} className="game-count mt-1 text-[112px] font-bold leading-none tabular-nums text-accent-ink">
+      <Panel tone="bg-stage/10 !backdrop-blur-none">
+        <div className="game-font flex w-full max-w-lg flex-col items-center">
+          <p className="rounded-full bg-play-frame px-6 py-1.5 text-lg font-extrabold text-ink">{copy.training.getReady}</p>
+          <p key={countdown} className="game-word game-count my-1 px-8 text-[168px] font-black leading-none tabular-nums sm:text-[220px]">
             {countdown}
           </p>
-          <p className="mt-4 text-lg font-semibold">{goalText(copy, plan.gameType, plan.difficulty)}</p>
+          <p className="rounded-[24px] border-4 border-play-frame bg-white px-6 py-4 text-lg font-extrabold leading-6 text-ink shadow-card">{goalText(copy, plan.gameType, plan.difficulty)}</p>
           {simulated ? <p className="mt-4 rounded-xl bg-signal-simulated/25 px-3 py-2 text-xs font-semibold text-signal-simulated-ink">{copy.training.simulationActive}</p> : null}
         </div>
       </Panel>

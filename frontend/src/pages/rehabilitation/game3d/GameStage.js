@@ -6,7 +6,8 @@ import { Buddy, PEOPLE } from "./buddy.js";
 import { Bursts, dice, skyTexture } from "./kit.js";
 import { MIRROR_WORLDS } from "./mirrorWorlds.js";
 import { mirrorPosture, riderPosture } from "./postures.js";
-import { RIDE_WORLDS, ground } from "./rideWorlds.js";
+import { ground } from "./course.js";
+import { RIDE_WORLDS } from "./rideWorlds.js";
 
 // One exercise drawn in 3D: its world, the player, the light and the camera. It draws whatever it
 // is given and keeps no clock of its own, so a run can also be drawn frame by frame for a film.

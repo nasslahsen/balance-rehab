@@ -313,9 +313,12 @@ export class Buddy {
       const band = hands?.[side === "Right" ? "left" : "right"];
       if (band) hand.add(part(new TorusGeometry(0.049, 0.019, 14, 32), new MeshStandardMaterial({ color: band, emissive: band, emissiveIntensity: 0.3, roughness: 0.4 }), { at: [0, 0, -0.022], size: [1, 1, 1.25] }));
       const shoe = new Group();
-      shoe.add(part(new SphereGeometry(0.083, 32, 22), skinPaint(shoes, 0.5), { at: [0, -0.02, 0.042], size: [0.95, 0.72, 1.5] }));
-      shoe.add(part(new SphereGeometry(0.083, 32, 22), skinPaint(sole ?? shirt, 0.6), { at: [0, -0.048, 0.042], size: [0.99, 0.26, 1.55] }));
-      this.limbs[side] = { arm, sleeve, cap, leg, hand, shoe, sign };
+      const boot = new Group();
+      // A bare foot, for when the shoe is gone.
+      shoe.add(boot, part(new SphereGeometry(0.068, 24, 18), skinned, { at: [0, -0.03, 0.035], size: [0.9, 0.62, 1.45] }));
+      boot.add(part(new SphereGeometry(0.083, 32, 22), skinPaint(shoes, 0.5), { at: [0, -0.02, 0.042], size: [0.95, 0.72, 1.5] }));
+      boot.add(part(new SphereGeometry(0.083, 32, 22), skinPaint(sole ?? shirt, 0.6), { at: [0, -0.048, 0.042], size: [0.99, 0.26, 1.55] }));
+      this.limbs[side] = { arm, sleeve, cap, leg, hand, shoe, boot, sign };
       this.object.add(arm.mesh, sleeve.mesh, cap, leg.mesh, hand, shoe);
     }
 

@@ -24,8 +24,11 @@ function GameButton({ onClick, icon: Icon, label, stop = false, className = "", 
   );
 }
 
-/** The exercise on the whole screen: the world and the player, with the score and controls on top. */
-export function TrainingStep({ t, plan: initialPlan, startSimulated, onBack, onRestart, onComplete }) {
+/**
+ * The exercise on the whole screen: the world and the player, with the score and controls on top.
+ * In a party, `title` names the mini game and `aside` draws the race against the rivals.
+ */
+export function TrainingStep({ t, plan: initialPlan, startSimulated, onBack, backLabel, title, aside, onRestart, onComplete }) {
   const copy = t.rehabExercises;
   // The plan is fixed for the whole run, whatever happens to the wizard state meanwhile.
   const [plan] = useState(initialPlan);
@@ -51,14 +54,15 @@ export function TrainingStep({ t, plan: initialPlan, startSimulated, onBack, onR
           onBack={onBack}
         />
         <Toolbar>
-          <ToolbarButton onClick={onBack}>{copy.training.backToSetup}</ToolbarButton>
+          <ToolbarButton onClick={onBack}>{backLabel ?? copy.training.backToSetup}</ToolbarButton>
           <ToolbarDivider />
           <ToolbarButton onClick={onRestart}>{copy.training.restart}</ToolbarButton>
           <span className="hidden items-center gap-2 border-l border-line-strong py-1 pl-4 pr-3 text-sm lg:flex">
-            <span className="font-semibold">{exercise.title}</span>
+            <span className="font-semibold">{title ?? exercise.title}</span>
             <span className="text-ink-3">{copy.difficultyLevels[plan.difficulty]}</span>
           </span>
         </Toolbar>
+        {started ? aside?.(live, plan) : null}
       </div>
       {started ? (
         <div className="flex flex-1 flex-col justify-center gap-3 p-4 sm:contents">

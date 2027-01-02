@@ -1,5 +1,5 @@
 import { useRef } from "react";
-import { Play, Sparkles } from "lucide-react";
+import { Dices, Play, Sparkles } from "lucide-react";
 
 import { scoreColor } from "../../clinical/palette.js";
 import { Button } from "../../components/clinical/Button";
@@ -10,6 +10,7 @@ import { PatientBar } from "../patients/PatientBar.jsx";
 import { Sparkline } from "../patients/PatientTrend.jsx";
 import { DIFFICULTIES, DURATIONS_SECONDS, EXERCISE_IDS } from "./exerciseCatalog.js";
 import { ExercisePictogram } from "./ExercisePictogram.jsx";
+import island from "../../assets/party/island.webp";
 import { WorldPicture } from "./WorldPicture.jsx";
 import { isSimulated } from "./sessionResult.js";
 import { exerciseText, formatDuration, goalText } from "./text.js";
@@ -19,7 +20,7 @@ import { exerciseText, formatDuration, goalText } from "./text.js";
  * did at it; the cards the latest assessment points to carry their rank. The panel on the right
  * sets the level (with the suggested one marked and why) and the duration, and starts the run.
  */
-export function ExerciseStep({ t, patient, plan, program, suggestion, history, onChangePatient, onOpenRecord, onSelectExercise, onSelectDifficulty, onSelectDuration, onStart, onSimulate }) {
+export function ExerciseStep({ t, patient, plan, program, suggestion, history, onChangePatient, onOpenRecord, onSelectExercise, onSelectDifficulty, onSelectDuration, onParty, onStart, onSimulate }) {
   const copy = t.rehabExercises;
   const measured = history.filter((session) => !isSimulated(session) && session.score != null).sort((a, b) => new Date(a.createdAt) - new Date(b.createdAt));
   const rank = Object.fromEntries(program.map((item, index) => [item.gameType, { position: index + 1, reason: item.reason }]));
@@ -35,6 +36,17 @@ export function ExerciseStep({ t, patient, plan, program, suggestion, history, o
     <div className="grid gap-6 xl:grid-cols-[minmax(0,1fr)_380px]">
       <div className="min-w-0 space-y-6">
         <PatientBar t={t} patient={patient} detail={plural(t, copy.exerciseStep.runCount, measured.length)} onOpenRecord={onOpenRecord} onChange={onChangePatient} />
+
+        <button type="button" onClick={onParty} className="group relative flex min-h-36 w-full items-center overflow-hidden rounded-2xl text-left shadow-card sm:min-h-44">
+          <img src={island} alt="" className="absolute inset-0 h-full w-full object-cover transition-transform duration-500 group-hover:scale-105" />
+          <span className="game-font relative m-3 max-w-xs rounded-2xl bg-white px-5 py-4 text-ink sm:m-5 sm:max-w-sm">
+            <span className="block text-xl font-black leading-6">{copy.party.title}</span>
+            <span className="mt-1 block text-sm font-semibold text-ink-2">{copy.party.teaser}</span>
+            <span className="mt-3 inline-flex items-center gap-2 rounded-full bg-accent px-4 py-1.5 text-sm font-extrabold text-on-accent">
+              <Dices size={16} aria-hidden /> {copy.party.open}
+            </span>
+          </span>
+        </button>
 
         <div className="grid grid-cols-2 gap-3 lg:grid-cols-3 lg:gap-4">
           {ordered.map((id) => (

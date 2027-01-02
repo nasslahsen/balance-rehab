@@ -333,6 +333,103 @@
         "control": "Body center",
         "primaryGoal": "Anticipatory balance"
       }
+    },
+    "party": {
+      "title": "Pancake Party",
+      "teaser": "Roll the die, play short games against three rivals, and carry your prize on your head.",
+      "open": "Start a party",
+      "intro": "Go around the island with three rivals. Each stop is a mini game, and the prize is pancakes, carried on your head.",
+      "gamesTitle": "Games on the board",
+      "gamesHint": "Turn off any game that is not right for this patient today. Keep at least three.",
+      "length": "Length",
+      "roundsCount": "{count} games",
+      "start": "Start the party",
+      "leave": "Leave the party",
+      "back": "Back to the rules",
+      "finish": "Finish!",
+      "round": "Round {round} of {rounds}",
+      "roll": "Roll the die",
+      "rolling": "On the move",
+      "miniGame": "Mini game {round} of {rounds}",
+      "play": "Play",
+      "swap": "Another game",
+      "safety": "Keep a chair or a rail within reach.",
+      "resultsLabel": "Result of the mini game",
+      "standingsLabel": "Standings",
+      "raceLabel": "Race against the three rivals",
+      "rivalsNote": "The share is the success rate. The rivals are played by the computer.",
+      "toPodium": "See the podium",
+      "nextRound": "Next round",
+      "youWin": "You win!",
+      "rivalWins": "{name} wins!",
+      "yourGames": "Your games",
+      "notMeasured": "Not recorded",
+      "saved": "Sessions saved",
+      "savedNotice": "The sessions of the party are saved.",
+      "again": "Play again",
+      "places": [
+        "1st",
+        "2nd",
+        "3rd",
+        "4th"
+      ],
+      "pancakes": {
+        "one": "{count} pancake",
+        "other": "{count} pancakes"
+      },
+      "gain": {
+        "one": "+{count} pancake",
+        "other": "+{count} pancakes"
+      },
+      "save": {
+        "one": "Save {count} session",
+        "other": "Save {count} sessions"
+      },
+      "racers": {
+        "you": "You",
+        "zuzu": "Zuzu",
+        "kiko": "Kiko",
+        "bo": "Bo"
+      },
+      "games": {
+        "stability_challenge": {
+          "name": "Pancake tower",
+          "how": "Stand still, and the tower on your head grows."
+        },
+        "weight_shift_trainer": {
+          "name": "Penguin lunch",
+          "how": "Lean to tip the ice, and slide the penguins to their fish."
+        },
+        "path_following": {
+          "name": "Ice the cake",
+          "how": "Lean to steer the piping bag around the figure eight."
+        },
+        "balance_maze": {
+          "name": "Crumb hunt",
+          "how": "Lean to ride the robot vacuum to every cookie."
+        },
+        "reach_touch": {
+          "name": "Drum band",
+          "how": "Hit each drum and cymbal, and the band joins in."
+        },
+        "balloon_pop": {
+          "name": "Balloon fair",
+          "how": "Pop blue balloons with your left hand, orange ones with your right."
+        },
+        "squat_trainer": {
+          "name": "Foam walls",
+          "how": "Squat to fit through the hole, then stand back up."
+        },
+        "single_leg_balance": {
+          "name": "Hungry crocodile",
+          "how": "Keep one foot up, or the crocodile takes your shoe."
+        },
+        "obstacle_avoidance": {
+          "name": "River gates",
+          "how": "Move sideways and paddle through each gap."
+        }
+      },
+      "host": "The cat, host of the party"
     }
   }
 }

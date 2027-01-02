@@ -12,11 +12,11 @@ import { FLOOR, clouds, crowd, stand, swayDial } from "./stands.js";
 const SECONDS_PER_PANCAKE = 2.4;
 const SECONDS_TO_LOSE = 1.2;
 const FLIGHT = 0.85;
-const THICK = 0.05;
+export const THICK = 0.05;
 const MOST = 16;
 const COOK = new Vector3(-1.5, FLOOR, -0.95);
 
-function pancake(random) {
+export function pancake(random) {
   const radius = 0.235 + random() * 0.025;
   const rim = THICK / 2;
   const side = [[0, -rim], [radius - rim, -rim], [radius - rim * 0.3, -rim * 0.7], [radius, 0], [radius - rim * 0.3, rim * 0.7], [radius - rim, rim], [0, rim]].map(([x, y]) => new Vector2(x, y));
@@ -27,7 +27,7 @@ function pancake(random) {
 }
 
 /** Butter and syrup, always on the top pancake. */
-function topping() {
+export function topping() {
   const group = new Group();
   const syrup = paint("#A8501C", { roughness: 0.12 });
   group.add(solid(new SphereGeometry(0.16, 36, 12), syrup, { size: [1, 0.07, 0.92] }));

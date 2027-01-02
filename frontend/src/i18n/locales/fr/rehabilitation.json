@@ -333,6 +333,103 @@
         "control": "Centre du corps",
         "primaryGoal": "Équilibre anticipatoire"
       }
+    },
+    "party": {
+      "title": "Pancake Party",
+      "teaser": "Lancez le dé, jouez à de petits jeux contre trois adversaires et portez vos prix sur la tête.",
+      "open": "Lancer une partie",
+      "intro": "Faites le tour de l’île avec trois adversaires. Chaque étape est un mini-jeu, et l’on gagne des pancakes, à porter sur la tête.",
+      "gamesTitle": "Jeux du plateau",
+      "gamesHint": "Désactivez les jeux qui ne conviennent pas à ce patient aujourd’hui. Gardez-en au moins trois.",
+      "length": "Durée",
+      "roundsCount": "{count} jeux",
+      "start": "Commencer la partie",
+      "leave": "Quitter la partie",
+      "back": "Retour aux règles",
+      "finish": "Terminé !",
+      "round": "Manche {round} sur {rounds}",
+      "roll": "Lancer le dé",
+      "rolling": "En route",
+      "miniGame": "Mini-jeu {round} sur {rounds}",
+      "play": "Jouer",
+      "swap": "Un autre jeu",
+      "safety": "Gardez une chaise ou une barre à portée de main.",
+      "resultsLabel": "Résultat du mini-jeu",
+      "standingsLabel": "Classement",
+      "raceLabel": "Course contre les trois adversaires",
+      "rivalsNote": "Le pourcentage est le taux de réussite. Les adversaires sont joués par l’ordinateur.",
+      "toPodium": "Voir le podium",
+      "nextRound": "Manche suivante",
+      "youWin": "Vous gagnez !",
+      "rivalWins": "{name} gagne !",
+      "yourGames": "Vos jeux",
+      "notMeasured": "Non enregistré",
+      "saved": "Séances enregistrées",
+      "savedNotice": "Les séances de la partie sont enregistrées.",
+      "again": "Rejouer",
+      "places": [
+        "1er",
+        "2e",
+        "3e",
+        "4e"
+      ],
+      "pancakes": {
+        "one": "{count} pancake",
+        "other": "{count} pancakes"
+      },
+      "gain": {
+        "one": "+{count} pancake",
+        "other": "+{count} pancakes"
+      },
+      "save": {
+        "one": "Enregistrer {count} séance",
+        "other": "Enregistrer {count} séances"
+      },
+      "racers": {
+        "you": "Vous",
+        "zuzu": "Zuzu",
+        "kiko": "Kiko",
+        "bo": "Bo"
+      },
+      "games": {
+        "stability_challenge": {
+          "name": "Tour de pancakes",
+          "how": "Restez immobile, et la tour sur votre tête grandit."
+        },
+        "weight_shift_trainer": {
+          "name": "Repas des pingouins",
+          "how": "Penchez-vous pour incliner la glace et faire glisser les pingouins vers leurs poissons."
+        },
+        "path_following": {
+          "name": "Gâteau à glacer",
+          "how": "Penchez-vous pour guider la poche à douille le long du huit."
+        },
+        "balance_maze": {
+          "name": "Chasse aux miettes",
+          "how": "Penchez-vous pour conduire l’aspirateur robot jusqu’à chaque biscuit."
+        },
+        "reach_touch": {
+          "name": "Fanfare",
+          "how": "Frappez chaque tambour et chaque cymbale, et l’orchestre vous rejoint."
+        },
+        "balloon_pop": {
+          "name": "Fête des ballons",
+          "how": "Éclatez les ballons bleus de la main gauche, les orange de la main droite."
+        },
+        "squat_trainer": {
+          "name": "Murs de mousse",
+          "how": "Accroupissez-vous pour passer par le trou, puis relevez-vous."
+        },
+        "single_leg_balance": {
+          "name": "Crocodile affamé",
+          "how": "Gardez un pied levé, sinon le crocodile prend votre chaussure."
+        },
+        "obstacle_avoidance": {
+          "name": "Portes de la rivière",
+          "how": "Déplacez-vous sur le côté et pagayez par chaque passage."
+        }
+      },
+      "host": "Le chat, hôte de la partie"
     }
   }
 }

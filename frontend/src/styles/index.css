@@ -113,13 +113,16 @@ h3 {
 .game-font {
   font-family: "Nunito Variable", "Inter Variable", sans-serif;
 }
-/* A word of praise: white letters with a thick blue edge, which jump in and float away */
+/* White letters with a thick blue edge; a word of praise jumps in and floats away */
+.game-word,
 .game-praise {
   color: #ffffff;
   -webkit-text-stroke: 0.22em theme("colors.play-ink");
   paint-order: stroke fill;
   letter-spacing: 0.01em;
   filter: drop-shadow(0 0.06em 0 rgb(16 36 58 / 0.25));
+}
+.game-praise {
   animation: game-praise 0.9s cubic-bezier(0.3, 1.5, 0.6, 1) both;
 }
 @keyframes game-praise {
@@ -137,6 +140,12 @@ h3 {
 }
 .game-count {
   animation: game-count 0.9s ease-out both;
+}
+.game-finish {
+  animation: game-finish 0.6s cubic-bezier(0.3, 1.6, 0.6, 1) both;
+}
+@keyframes game-finish {
+  from { opacity: 0; transform: scale(2.4) rotate(-10deg); }
 }
 .game-pop-in {
   animation: game-pop-in 0.35s cubic-bezier(0.3, 1.5, 0.6, 1) both;
@@ -178,6 +187,7 @@ h3 {
 }
 @media (prefers-reduced-motion: reduce) {
   .game-count,
+  .game-finish,
   .game-pop-in,
   .game-praise,
   .game-pulse {
@@ -191,4 +201,11 @@ h3 {
 /* On a coloured banner the focus ring takes the text colour, since the section colour would vanish. */
 .on-banner :focus-visible {
   outline-color: currentColor;
+}
+
+/* The splash before a mini game of the party: slow rays in the colours of its exercise */
+.party-rays {
+  background:
+    repeating-conic-gradient(from 4deg at 30% 45%, rgb(255 255 255 / 0.13) 0deg 9deg, transparent 9deg 18deg),
+    linear-gradient(135deg, var(--from), var(--to));
 }

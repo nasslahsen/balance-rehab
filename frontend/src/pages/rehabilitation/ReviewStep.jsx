@@ -12,7 +12,7 @@ import { formatDate, formatNumber } from "../../i18n/format.js";
 import { interpolate } from "../../i18n/index.js";
 import { sessionRecommendations } from "./clinicalRules.js";
 import { ExercisePictogram } from "./ExercisePictogram.jsx";
-import { WorldBackdrop } from "./game/worlds.jsx";
+import { WorldPicture } from "./WorldPicture.jsx";
 import { ScorePanel } from "./ScorePanel.jsx";
 import { SessionMedal } from "./SessionMedal.jsx";
 import { isSimulated, isUnmeasured } from "./sessionResult.js";
@@ -36,7 +36,7 @@ export function ReviewStep({ t, canWrite, patient, result, history, saveState, p
   return (
     <div className="space-y-6">
       <ClinicalCard className="overflow-hidden">
-        <WorldBackdrop exerciseId={result.gameType} className="world-still h-36 w-full sm:h-44" />
+        <WorldPicture exerciseId={result.gameType} className="h-36 w-full sm:h-44" />
         <div className="grid items-start gap-6 p-6 pt-0 lg:grid-cols-[auto_minmax(0,1fr)_auto]">
           <div className="relative -mt-16 w-fit rounded-full bg-surface p-3">
             <ScoreRing score={unmeasured ? null : result.score} size={148} stroke={15} label={copy.review.clinicalScore} unit={copy.units.outOf100} />

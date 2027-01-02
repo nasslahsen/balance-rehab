@@ -5,7 +5,7 @@ import { ExercisePictogram } from "./ExercisePictogram.jsx";
 import { ExerciseScene } from "./ExerciseScene.jsx";
 import { goalText } from "./text.js";
 
-const FLASH_MS = 450;
+const FLASH_MS = 900;
 
 function Panel({ tone = "bg-stage/50", children }) {
   return <div className={`absolute inset-0 z-10 grid place-items-center p-6 text-center text-white backdrop-blur-sm ${tone}`}>{children}</div>;
@@ -30,7 +30,7 @@ function useFlash(progress) {
   return flash?.kind ?? null;
 }
 
-export function MotionOverlay({ copy, plan, cameraUnavailable, cameraReason, phase, countdown, view, progress, clockRef, paused, simulated, fieldClassName, onUseSimulation, onBack }) {
+export function MotionOverlay({ copy, plan, cameraUnavailable, cameraReason, phase, countdown, view, progress, clockRef, paused, simulated, drawTargets, onUseSimulation, onBack }) {
   const flash = useFlash(progress);
 
   if (cameraUnavailable) {
@@ -98,14 +98,18 @@ export function MotionOverlay({ copy, plan, cameraUnavailable, cameraReason, pha
   }
 
   const flashTone = flash === "hit" ? "ring-signal-ready" : flash === "miss" ? "ring-signal-simulated" : "ring-transparent";
+  const praise = flash === "hit" ? copy.training[`praise${1 + ((progress.hits ?? 0) % 4)}`] : null;
   return (
-    <div className={`absolute inset-0 ring-8 ring-inset transition-shadow ${flashTone}`}>
-      <div className={fieldClassName}>
-        <ExerciseScene view={view} exerciseId={plan.gameType} copy={copy} hits={progress.hits ?? 0} clockRef={clockRef} />
-      </div>
+    <div className={`game-font absolute inset-0 ring-8 ring-inset transition-shadow ${flashTone}`}>
+      {drawTargets ? <ExerciseScene view={view} exerciseId={plan.gameType} copy={copy} hits={progress.hits ?? 0} clockRef={clockRef} /> : null}
+      {praise ? (
+        <p key={progress.hits} className="game-praise absolute inset-x-0 top-24 sm:top-3 text-center text-6xl font-black sm:text-8xl" data-text={praise}>
+          {praise}
+        </p>
+      ) : null}
       <div className="absolute inset-x-3 bottom-4 flex flex-col items-center gap-2">
         {simulated ? <span className="rounded-full bg-signal-simulated px-3 py-0.5 text-xs font-semibold text-signal-simulated-ink">{copy.training.simulatedBadge}</span> : null}
-        <p className="rounded-full bg-white px-6 py-3 text-center text-lg font-semibold text-ink shadow-card">{paused ? copy.training.paused : copy.cues[view.feedback]}</p>
+        <p className="rounded-full border-4 border-play-frame bg-white px-8 py-3 text-center text-xl font-extrabold text-ink shadow-card sm:text-2xl">{paused ? copy.training.paused : copy.cues[view.feedback]}</p>
       </div>
     </div>
   );

@@ -10,7 +10,7 @@ import { PatientBar } from "../patients/PatientBar.jsx";
 import { Sparkline } from "../patients/PatientTrend.jsx";
 import { DIFFICULTIES, DURATIONS_SECONDS, EXERCISE_IDS } from "./exerciseCatalog.js";
 import { ExercisePictogram } from "./ExercisePictogram.jsx";
-import { WorldBackdrop } from "./game/worlds.jsx";
+import { WorldPicture } from "./WorldPicture.jsx";
 import { isSimulated } from "./sessionResult.js";
 import { exerciseText, formatDuration, goalText } from "./text.js";
 
@@ -71,7 +71,7 @@ function ExerciseCard({ t, id, selected, recommended, runs, onSelect }) {
       className={`group flex flex-col overflow-hidden rounded-2xl border bg-surface text-left ${selected ? "border-accent ring-[3px] ring-accent" : "border-line hover:border-line-strong hover:shadow-card"}`}
     >
       <div className="relative h-24 w-full overflow-hidden sm:h-32">
-        <WorldBackdrop exerciseId={id} className="world-still h-full w-full transition-transform duration-500 group-hover:scale-105" />
+        <WorldPicture exerciseId={id} className="h-full w-full transition-transform duration-500 group-hover:scale-105" />
         <ExercisePictogram exerciseId={id} size={56} className="absolute bottom-2.5 left-3 ring-[3px] ring-white" />
       </div>
       <div className="flex w-full flex-1 flex-col px-3 pt-3 sm:px-4">
@@ -114,7 +114,7 @@ function SelectedExercise({ t, plan, suggestion, recommended, onSelectDifficulty
   const exercise = exerciseText(t, plan.gameType);
   return (
     <ClinicalCard className="overflow-hidden xl:sticky xl:top-6 xl:self-start">
-      <WorldBackdrop exerciseId={plan.gameType} className="world-still h-24 w-full" />
+      <WorldPicture exerciseId={plan.gameType} className="h-24 w-full" />
       <div className="px-5 pb-5">
         <div className="flex items-end gap-4">
           <ExercisePictogram exerciseId={plan.gameType} size={68} className="-mt-7 ring-4 ring-white" />

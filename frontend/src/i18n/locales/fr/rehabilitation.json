@@ -115,7 +115,10 @@
       "showCamera": "Afficher la caméra",
       "showWorld": "Afficher le décor",
       "mirrorCamera": "Caméra",
-      "mirrorFigure": "Simulé"
+      "praise1": "Bravo !",
+      "praise2": "Bien joué !",
+      "praise3": "Super !",
+      "praise4": "Parfait !"
     },
     "cues": {
       "waitingTracking": "En attente du suivi du corps entier",

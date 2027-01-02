@@ -7,7 +7,7 @@ import { isSimulated, usesBoard, usesWebcam } from "../../assessment/modes.js";
 import { formatNumber } from "../../i18n/format.js";
 import { interpolate } from "../../i18n/index.js";
 import { IDLE_CUE, REST_HANDS } from "../rehabilitation/engine/follower.js";
-import { PlayerFigure } from "../rehabilitation/game/PlayerFigure.jsx";
+import { GameView } from "../rehabilitation/game3d/GameView.jsx";
 import { landmarksForControl } from "../../webcam/poseReplay.js";
 import { WebcamPoseAssessment } from "../../webcam/WebcamPoseAssessment.jsx";
 import { LiveSidebar } from "./LiveSidebar.jsx";
@@ -101,9 +101,8 @@ function SignalView({ t, mode, frame }) {
 
 // Field units the simulated body leans per centimetre of simulated board sway.
 const LEAN_PER_CM = 0.12;
-const PATIENT_LOOK = { shirt: "#F9844A", shirtShade: "#F3722C", podium: { top: "#43AA8B", side: "#277DA1" }, hands: null };
 
-/** The scripted patient swaying with the simulated signal, in the same corner mirror as the exercises. */
+/** The scripted patient swaying with the simulated signal, in a corner mirror. */
 function SimulatedPatient({ t, frame }) {
   const poseRef = useRef(null);
   const ap = frame?.ap ?? 0;
@@ -113,7 +112,7 @@ function SimulatedPatient({ t, frame }) {
   }, [ap, ml]);
   return (
     <div className="absolute bottom-4 left-4 z-10 h-28 w-20 overflow-hidden rounded-2xl border-2 border-white bg-accent-subtle sm:h-44 sm:w-36 sm:border-4" aria-hidden="true">
-      <PlayerFigure poseRef={poseRef} look={PATIENT_LOOK} exactHands={false} className="h-full w-full" />
+      <GameView portrait poseRef={poseRef} className="h-full w-full" />
       <span className="absolute inset-x-0 bottom-0 bg-stage/70 py-0.5 text-center text-2xs font-semibold text-white">{t.assessment.stageFigure}</span>
     </div>
   );

@@ -115,7 +115,10 @@
       "showCamera": "Show the camera",
       "showWorld": "Show the game world",
       "mirrorCamera": "Camera",
-      "mirrorFigure": "Simulated"
+      "praise1": "Great!",
+      "praise2": "Nice!",
+      "praise3": "Super!",
+      "praise4": "Perfect!"
     },
     "cues": {
       "waitingTracking": "Waiting for full-body tracking",

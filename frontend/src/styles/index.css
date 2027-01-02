@@ -109,7 +109,25 @@ h3 {
 }
 
 
-/* Exercise screens: targets glide between two engine ticks, worlds move slowly behind them */
+/* Exercise screens: targets glide between two engine ticks */
+.game-font {
+  font-family: "Nunito Variable", "Inter Variable", sans-serif;
+}
+/* A word of praise: white letters with a thick blue edge, which jump in and float away */
+.game-praise {
+  color: #ffffff;
+  -webkit-text-stroke: 0.22em theme("colors.play-ink");
+  paint-order: stroke fill;
+  letter-spacing: 0.01em;
+  filter: drop-shadow(0 0.06em 0 rgb(16 36 58 / 0.25));
+  animation: game-praise 0.9s cubic-bezier(0.3, 1.5, 0.6, 1) both;
+}
+@keyframes game-praise {
+  from { opacity: 0; transform: scale(0.3) rotate(-4deg); }
+  25% { opacity: 1; transform: scale(1.08); }
+  40%, 75% { opacity: 1; transform: scale(1); }
+  to { opacity: 0; transform: translateY(-0.4em); }
+}
 .game-glide {
   transition: transform 110ms linear;
 }
@@ -135,25 +153,6 @@ h3 {
 .game-plus {
   animation: game-plus 0.9s ease-out both;
 }
-.world-drift {
-  animation: world-drift 26s ease-in-out infinite alternate;
-}
-.world-drift-slow {
-  animation: world-drift 44s ease-in-out infinite alternate-reverse;
-}
-.world-twinkle {
-  animation: world-twinkle 3.2s ease-in-out infinite alternate;
-}
-.world-ripple {
-  animation: world-ripple 5s ease-in-out infinite alternate;
-}
-.world-flow {
-  animation: world-flow 9s linear infinite;
-}
-/* Small pictures of a world, on cards, do not move */
-.world-still * {
-  animation: none !important;
-}
 @keyframes game-count {
   from { opacity: 0; transform: scale(1.5); }
   30% { opacity: 1; transform: scale(1); }
@@ -177,31 +176,11 @@ h3 {
   25% { opacity: 1; }
   to { opacity: 0; transform: translateY(-70px); }
 }
-@keyframes world-drift {
-  from { transform: translateX(-40px); }
-  to { transform: translateX(50px); }
-}
-@keyframes world-twinkle {
-  to { opacity: 0.15; }
-}
-@keyframes world-ripple {
-  from { transform: translateX(-24px); }
-  to { transform: translateX(24px); }
-}
-@keyframes world-flow {
-  from { transform: translateY(0); }
-  to { transform: translateY(230px); }
-}
-
 @media (prefers-reduced-motion: reduce) {
   .game-count,
   .game-pop-in,
-  .game-pulse,
-  .world-drift,
-  .world-drift-slow,
-  .world-twinkle,
-  .world-ripple,
-  .world-flow {
+  .game-praise,
+  .game-pulse {
     animation: none;
   }
   .game-burst {

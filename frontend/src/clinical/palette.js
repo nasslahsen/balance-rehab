@@ -80,6 +80,8 @@ export const TOKENS = {
   // Exercise screens: the stage behind the camera image and the colours drawn on it.
   stage: "#10243A",
   playGood: "#3DDC84",
+  playFrame: "#7CCBF2",
+  playInk: "#1B6FA8",
   playMiss: "#FF5D73",
   playTarget: "#FFD23F",
   playLeft: "#2F80ED",

@@ -39,6 +39,8 @@ export default {
         signal: { simulated: TOKENS.simulated, "simulated-ink": TOKENS.simulatedInk, recording: TOKENS.recording, ready: TOKENS.ready },
         nav: TOKENS.nav,
         stage: TOKENS.stage,
+        "play-frame": TOKENS.playFrame,
+        "play-ink": TOKENS.playInk,
         // Earlier names, kept so every screen resolves to the tokens above.
         rehab: {
           red: TOKENS.declining,

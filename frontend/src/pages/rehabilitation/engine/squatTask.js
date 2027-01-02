@@ -81,6 +81,8 @@ export function createSquatTask({ difficulty, params }) {
         depth,
         targetDepth: params.depth,
         phase,
+        period: params.period,
+        bottomHold: params.bottomHold,
         cycleProgress: (t - cycle * params.period) / params.period,
         repDone: Boolean(rep.reachedAt != null && rep.stoodUp),
         holdProgress: rep.deepSince != null && params.bottomHold > 0 ? Math.min(1, (t - rep.deepSince) / params.bottomHold) : null,

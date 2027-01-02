@@ -62,12 +62,12 @@
 <section class="page" id="lean">
   <div class="split">
     <h2>Lean, and everything follows</h2>
-    <p>Move the slider, or your pointer over the pictures. The webcam sees the body lean, the sensors under the board measure it, and the balloon flies to the star.</p>
+    <p>Move the slider, or your pointer over the pictures. The webcam sees the body lean, the sensors under the board measure it, and the penguins slide to their fish.</p>
   </div>
   <div class="together" id="together">
     <figure class="see"><canvas id="lean-person" width="396" height="614" role="img" aria-label="A woman on the balance board with the MediaPipe points drawn on her body, leaning as the slider moves"></canvas><figcaption><b>The webcam sees it</b><span>Trunk lean <output id="l-trunk">0.0°</output></span></figcaption></figure>
     <figure class="feel"><div class="stage"><img class="still" src="assets/img/board.webp" width="1200" height="1080" loading="lazy" alt="The balance board"><canvas id="board-lean" aria-hidden="true"></canvas></div><figcaption><b>The board feels it</b><span>Left <output id="l-left">10.1</output> cm, right <output id="l-right">9.6</output> cm</span></figcaption></figure>
-    <figure class="play"><div class="stage" id="sky"></div><figcaption><b>The game answers</b><span><output id="l-stars">0 stars</output></span></figcaption></figure>
+    <figure class="play"><div class="stage" id="sky"></div><figcaption><b>The game answers</b><span><output id="l-stars">0 lunches served</output></span></figcaption></figure>
     <label class="slider"><span>Left</span><input id="r-lean" type="range" min="-90" max="90" value="0" aria-label="Lean to the left or to the right"><span>Right</span></label>
   </div>
   <p class="caption">The posture is measured with the app's own formula. The distances are calculated for this demonstration, and the person is AI-generated.</p>
@@ -256,7 +256,7 @@
   <div class="proof">
     <div class="split"><h2>Tested, and open about its limits</h2><p>The app and the server are tested again after each change, and every formula is written down with its source in the <a href="https://github.com/nasslahsen/balance-rehab/blob/main/docs/methods.md">methods document</a>.</p></div>
     <ul class="checks">
-      <li><b>204</b><h3>tests of the app</h3><p>Pages, posture, games, charts and the PDF report.</p></li>
+      <li><b>216</b><h3>tests of the app</h3><p>Pages, posture, games, charts and the PDF report.</p></li>
       <li><b>81</b><h3>tests of the server</h3><p>The sway area is checked against published statistical tables.</p></li>
       <li><b>9</b><h3>games, one test patient</h3><p>At the first level, a simulated patient who moves well scores 75 or more. One who stands still gets 5 or less.</p></li>
       <li><b>1</b><h3>simulated board</h3><p>The same firmware runs on a computer and sends its readings through a real MQTT server.</p></li>

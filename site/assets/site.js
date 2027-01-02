@@ -9,15 +9,15 @@ const press = (selector, test) => document.querySelectorAll(selector).forEach((b
 
 /* ---------- Games ---------- */
 const GAMES = [
-  ["weight", "Weight shift", "Lean to fly the balloon to each target. Trains moving the weight with control."],
-  ["balloon", "Balloon pop", "Pop each balloon with the hand of its color. Trains reaction and reach."],
-  ["reach", "Reach and touch", "Touch the fruit before it disappears. Trains reaching and coordination."],
-  ["squat", "Squat", "Go down to the line, then stand back up. Trains the control of knees and hips."],
-  ["path", "Path following", "Follow the dot around a figure eight. Trains precise movements."],
-  ["maze", "Balance maze", "Lean through every turn of the route. Trains coordination in all directions."],
-  ["still", "Stillness", "Keep the body inside the circle. Trains standing still."],
-  ["leg", "Single-leg balance", "Lift one foot and hold. Trains stability on one leg."],
-  ["obstacle", "Obstacle avoidance", "Steer the boat through each gap. Trains anticipating a movement."],
+  ["weight", "Penguin lunch", "Lean to tip the ice and slide the penguins to their fish. Trains moving the weight with control."],
+  ["balloon", "Balloon fair", "Pop each balloon with the hand of its color. Trains reaction and reach."],
+  ["reach", "Drum band", "Hit each drum before it disappears, and the band plays along. Trains reaching and coordination."],
+  ["squat", "Foam walls", "Squat to fit through the hole, then stand back up. Trains the control of knees and hips."],
+  ["path", "Ice the cake", "Lean to draw a figure eight with icing. Trains precise movements."],
+  ["maze", "Crumb hunt", "Ride the robot vacuum with Silver the cat. Trains coordination in all directions."],
+  ["still", "Pancake tower", "Stand still, and the tower on your head grows. Trains standing still."],
+  ["leg", "Hungry crocodile", "Keep one foot up, or it takes your shoe. Trains stability on one leg."],
+  ["obstacle", "River gates", "Paddle through each gap. Trains anticipating a movement."],
 ];
 const POSED = ["balloon", "reach", "squat", "leg"];   // these four start in their own pose, the others standing
 const grid = $("game-grid");
@@ -126,10 +126,10 @@ const COUNT = [33, 21, 21];
 // moves.json: 40 moments of each 4.8 s film, with the 75 points in the picture ("at") and in space ("deep", in steps of 5 mm).
 const FILM = 4.8, MOMENTS = 40, WIDE = 594, HIGH = 922;
 const MOVES = {
-  lean: { name: "Lean", peak: 10, game: ["weight", "Weight shift"], reads: "Trunk lean", most: 2, line: 0, note: () => "Leaning moves the balloon, the boat or the ball." },
-  reach: { name: "Reach", peak: 10, game: ["balloon", "Balloon pop"], reads: "Highest hand", most: 100, line: 0, note: () => "The fingertip is the hand of the player." },
-  squat: { name: "Squat", peak: 20, game: ["squat", "Squat"], reads: "Squat depth", most: 40, line: 15, note: (v) => (v >= 15 ? "Deep enough: the line of the first level is reached." : "The line is the target of the first level.") },
-  leg: { name: "One leg", peak: 20, game: ["leg", "Single-leg balance"], reads: "Foot lifted", most: 20, line: 4.5, note: (v) => (v >= 4.5 ? "Above the line, the app counts the seconds on one leg." : "The line is where the app counts a lifted foot.") },
+  lean: { name: "Lean", peak: 10, game: ["weight", "Penguin lunch"], reads: "Trunk lean", most: 2, line: 0, note: () => "Leaning tips the iceberg, steers the boat or drives the vacuum." },
+  reach: { name: "Reach", peak: 10, game: ["balloon", "Balloon fair"], reads: "Highest hand", most: 100, line: 0, note: () => "The fingertip is the hand of the player." },
+  squat: { name: "Squat", peak: 20, game: ["squat", "Foam walls"], reads: "Squat depth", most: 40, line: 15, note: (v) => (v >= 15 ? "Deep enough: the line of the first level is reached." : "The line is the target of the first level.") },
+  leg: { name: "One leg", peak: 20, game: ["leg", "Hungry crocodile"], reads: "Foot lifted", most: 20, line: 4.5, note: (v) => (v >= 4.5 ? "Above the line, the app counts the seconds on one leg." : "The line is where the app counts a lifted foot.") },
 };
 const TRACKS = await (await fetch(new URL("person/moves.json", import.meta.url))).json();
 const shown = { move: "lean", moment: 10, turn: 0, swing: 0, drag: null, hidden: new Set(), seen: false };
@@ -427,18 +427,34 @@ mixScore();
 const MOST = 0.9, FRAMES = 33, FRAME = [396, 614], ACROSS = 7;   // person/lean.webp: 33 pictures, from one side to the other
 const STARS = [0.55, -0.5, 0.2, -0.68, 0.7, -0.15, -0.6, 0.4];
 export const leanTilt = { ml: 0, ap: 0 };
-const now = { lean: 0, speed: 0, goal: 0, held: 0, star: 0, stars: 0, touched: -1e9, seen: false };
-const SCENE = { w: 1200, y: 330, r: 62 };
-// A narrow screen cuts the sides of the scene, so the flight stays inside the part that shows.
-const flight = (lean) => { const { clientWidth: w, clientHeight: h } = $("sky"); return SCENE.w / 2 + (lean / MOST) * (Math.min(SCENE.w / 2, (500 * w) / (h || 1)) - 135); };
-const starX = () => flight(STARS[now.star % STARS.length]).toFixed(1);
-// The scene of the app's Weight shift game (WorldBackdrop, AirBalloon and Star in frontend/src/pages/rehabilitation/game).
-const cloud = (x, y, size, seen) => `<g transform="translate(${x} ${y}) scale(${size})" fill="#fff" opacity="${seen}"><rect x="-120" y="-10" width="240" height="56" rx="28"/><circle cx="-46" cy="-14" r="46"/><circle cx="28" cy="-30" r="62"/><circle cx="82" cy="2" r="36"/></g>`;
-$("sky").innerHTML = `<svg viewBox="0 0 1200 1000" preserveAspectRatio="xMidYMax slice" role="img" aria-label="Weight shift game: a hot-air balloon that flies to a star"><defs><linearGradient id="sky-light" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0F9DBF"/><stop offset=".45" stop-color="#5FD0D3"/><stop offset=".8" stop-color="#D9F6DE"/><stop offset="1" stop-color="#FFF0C2"/></linearGradient></defs>
-<path fill="url(#sky-light)" d="M0 0H1200V1000H0Z"/><circle cx="1000" cy="150" r="130" fill="#FFF7D6" opacity=".35"/><circle cx="1000" cy="150" r="72" fill="#FFE27A"/>${cloud(200, 170, 1.1, 0.9)}${cloud(640, 110, 0.6, 0.7)}${cloud(90, 640, 0.9, 0.75)}${cloud(1090, 610, 1, 0.85)}
-<g transform="translate(-200)"><path d="M0 860 Q260 730 520 830 T1040 810 T1600 830 V1000 H0 Z" fill="#6CC9A1"/><path d="M0 920 Q320 800 700 900 T1600 880 V1000 H0 Z" fill="#2FA98A"/><path fill="#1F8C77" d="M300 885l34-90 34 90ZM360 895l26-70 26 70ZM1250 890l36-100 36 100Z"/></g>
-<g id="sky-star"><circle r="104" fill="#fff" opacity=".45"/><circle r="104" fill="none" stroke="#FFD23F" stroke-width="9"/><path transform="scale(1.15)" d="M0-40 11.8-16.2 38-12.4 19 6.2 23.5 32.4 0 20-23.5 32.4-19 6.2-38-12.4-11.8-16.2Z" fill="#FFD23F" stroke="#fff" stroke-width="3" stroke-linejoin="round"/><circle id="sky-ring" r="121" fill="none" stroke="#36D07F" stroke-width="15" pathLength="100" stroke-dasharray="0 200" transform="rotate(-90)"/></g>
-<g id="sky-balloon"><g transform="scale(2.1)"><path d="M-12 28.8-8 44.8M12 28.8 8 44.8" stroke="#8A5A3C" stroke-width="3"/><rect x="-10.4" y="44" width="20.8" height="13.6" rx="3.2" fill="#A8683C"/><path d="M0-40A40 40 0 0 1 40 0C40 18 16 24.8 12.8 32.8H-12.8C-16 24.8-40 18-40 0A40 40 0 0 1 0-40Z" fill="#FF5D5D"/><path d="M0-40C24.8-28 24.8 16 7.2 32.8H-7.2C-24.8 16-24.8-28 0-40Z" fill="#FFD23F"/><path d="M0-40C9.6-24 9.6 16 2.8 32.8H-2.8C-9.6 16-9.6-24 0-40Z" fill="#FF5D5D"/><ellipse cx="-22" cy="-16.8" rx="4.8" ry="9.6" fill="#fff" opacity=".5" transform="rotate(30 -22 -16.8)"/></g></g></svg>`;
+const now = { lean: 0, speed: 0, goal: 0, held: 0, star: 0, stars: 0, touched: -1e9, served: -1e9, seen: false };
+// The app's Weight shift game: games/iceberg.webp holds the iceberg at 65 leans. The fish are drawn on top.
+const ICE = { frame: [560, 448], leans: 65, across: 8, reach: 0.308, tilt: 0.0345 };
+$("sky").innerHTML = `<canvas id="iceberg" width="560" height="448" role="img" aria-label="Weight shift game: a character leans on an iceberg, and the penguins slide to their fish"></canvas>`;
+const bergs = new Image(), ice = $("iceberg").getContext("2d");
+const leap = (at, share) => [(0.5 + at * ICE.reach) * ICE.frame[0], (0.572 + at * share * ICE.tilt) * ICE.frame[1]];
+function drawFish(x, y, color, size) {
+  ice.save(); ice.translate(x, y); ice.scale(size, size); ice.fillStyle = color;
+  ice.beginPath(); ice.ellipse(0, 0, 13, 7, 0, 0, 7); ice.fill();
+  ice.beginPath(); ice.moveTo(-10, 0); ice.lineTo(-21, -7); ice.lineTo(-21, 7); ice.fill();
+  ice.fillStyle = "#1D1A22"; ice.beginPath(); ice.arc(7, -1.5, 1.8, 0, 7); ice.fill(); ice.restore();
+}
+function drawIce() {
+  if (!bergs.naturalWidth) return;
+  const share = now.lean / MOST, [w, h] = ICE.frame;
+  const i = Math.round(((share + 1) / 2) * (ICE.leans - 1));
+  ice.globalAlpha = 1;
+  ice.drawImage(bergs, (i % ICE.across) * w, Math.floor(i / ICE.across) * h, w, h, 0, 0, w, h);
+  // A new lunch grows out of the ice.
+  const grown = calm ? 1 : 1 - (1 - Math.min(1, (performance.now() - now.served) / 300)) ** 3;
+  const [x, y] = leap(STARS[now.star % STARS.length] / MOST, share), rx = 62 * grown, ry = 27 * grown;
+  if (rx < 1) return;
+  ice.globalAlpha = 0.3; ice.fillStyle = "#FFC93C"; ice.beginPath(); ice.ellipse(x, y, rx, ry, 0, 0, 7); ice.fill();
+  ice.globalAlpha = 1; ice.lineWidth = 6; ice.strokeStyle = "#FFB020"; ice.stroke();
+  ["#FF7A6B", "#FF6F91", "#FF9A2E"].forEach((color, k) => { if (now.held * 3.3 < k + 1) drawFish(x + (k - 1) * 30 * grown, y + (k % 2 ? 11 : -5) * grown, color, grown); });
+  ice.lineCap = "round"; ice.lineWidth = 8; ice.strokeStyle = "#36D07F";
+  if (now.held > 0.01) { ice.beginPath(); ice.ellipse(x, y, rx + 8, ry + 5, 0, -Math.PI / 2, -Math.PI / 2 + now.held * Math.PI * 2); ice.stroke(); }
+}
 
 const pictures = new Image(), pen = $("lean-person").getContext("2d");
 const BODY = SETS[0][4].filter(([a, b]) => a > 10 && b > 10);
@@ -460,13 +476,11 @@ function drawLean() {
   $("l-trunk").textContent = `${Math.abs(trunkLean(inWebcam(placed("body", now.lean), 1000, 667))).toFixed(1)}°`;
   $("l-left").textContent = (BASELINE.left + leanTilt.ml / 2).toFixed(1);
   $("l-right").textContent = (BASELINE.right - leanTilt.ml / 2).toFixed(1);
-  $("sky-balloon").setAttribute("transform", `translate(${flight(now.lean).toFixed(1)} ${(SCENE.y + 40 + Math.sin(performance.now() / 700) * (calm ? 0 : 7)).toFixed(1)}) rotate(${(now.speed * 9).toFixed(1)})`);
-  $("sky-star").setAttribute("transform", `translate(${starX()} ${SCENE.y + 50})`);
-  $("sky-ring").setAttribute("stroke-dasharray", `${now.held * 100} 200`);
+  drawIce();
 }
 function stepLean(dt) {
   const alone = performance.now() - now.touched > 4000;
-  if (alone && !calm) now.goal = STARS[now.star % STARS.length];   // nobody is steering: the balloon goes to the star by itself
+  if (alone && !calm) now.goal = STARS[now.star % STARS.length];   // nobody is steering: the character leans to the fish alone
   now.speed += ((now.goal - now.lean) * (alone ? 9 : 60) - now.speed * (alone ? 5.4 : 14)) * dt;
   now.lean = Math.max(-MOST, Math.min(MOST, now.lean + now.speed * dt));
   if (alone || !now.slider) $("r-lean").value = Math.round(now.lean * 100);
@@ -474,8 +488,8 @@ function stepLean(dt) {
   now.held = Math.max(0, now.held + (near ? dt / 1.1 : -dt * 1.5));
   if (now.held >= 1) {
     now.held = 0; now.star++; now.stars++;
-    $("l-stars").textContent = `${now.stars} star${now.stars > 1 ? "s" : ""}`;
-    if (!calm) $("sky-star").animate([{ opacity: 0 }, { opacity: 1 }], 350);
+    now.served = performance.now();
+    $("l-stars").textContent = `${now.stars} ${now.stars > 1 ? "lunches" : "lunch"} served`;
   }
   drawLean();
 }
@@ -487,8 +501,8 @@ document.querySelectorAll("#together figure").forEach((panel) => {
   panel.addEventListener("pointermove", follow);
   panel.addEventListener("pointerdown", follow);
 });
-pictures.onload = drawLean;
-new IntersectionObserver(([e], watch) => { if (e.isIntersecting) { pictures.src = "assets/person/lean.webp"; watch.disconnect(); } }, { rootMargin: "900px" }).observe($("together"));
+pictures.onload = bergs.onload = drawLean;
+new IntersectionObserver(([e], watch) => { if (e.isIntersecting) { pictures.src = "assets/person/lean.webp"; bergs.src = "assets/games/iceberg.webp"; watch.disconnect(); } }, { rootMargin: "900px" }).observe($("together"));
 new IntersectionObserver(([e]) => (now.seen = e.isIntersecting)).observe($("together"));
 let lastLean = performance.now();
 requestAnimationFrame(function tick(time) {

@@ -61,11 +61,11 @@ describe("TrainingStep", () => {
     expect(onComplete.mock.calls[0][0].durationSeconds).toBe(7);
   });
 
-  it.each(["balloon_pop", "squat_trainer", "weight_shift_trainer"])("%s: keeps the patient in the corner mirror", async (gameType) => {
-    await startSimulation(gameType);
-    expect(screen.getAllByText(t.rehabExercises.training.mirrorFigure).at(-1)).toBeInTheDocument();
+  it("draws the targets flat where the browser cannot show 3D", async () => {
+    await startSimulation("balloon_pop");
     await advanceSeconds(5);
-    expect(screen.getAllByText(t.rehabExercises.training.mirrorFigure).at(-1)).toBeInTheDocument();
+    expect(document.querySelectorAll("canvas")).toHaveLength(1);
+    expect(document.querySelector("svg[viewBox='0 0 1280 720']")).toBeInTheDocument();
   });
 
   it("starts straight in the simulation when that was chosen", () => {

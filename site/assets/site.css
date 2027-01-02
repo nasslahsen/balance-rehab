@@ -241,22 +241,23 @@ h3 { font-size: 25px; line-height: 1.15; letter-spacing: -.015em; }
 .games .big { grid-area: 1 / 1 / span 2 / span 2; aspect-ratio: auto; cursor: default; }
 .games video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: scale .5s; }
 .games button:not(.big):hover video { scale: 1.05; }
-.games button:not(.big) [src*=weight] { object-position: 82% 50%; }
-.games button:not(.big) [src*=obstacle] { object-position: 40% 50%; }
+.games button:not(.big) video { object-position: 82% 50%; }   /* keeps Silver, in the right corner, in the picture */
+.games button:not(.big) [src*=maze] { object-position: 50% 50%; }
+.games button:not(.big) [src*=obstacle] { object-position: 20% 50%; }
 .games span { position: absolute; left: 12px; top: 12px; max-width: calc(100% - 24px); padding: 5px 14px 6px; border-radius: 18px; background: #fff; text-align: left; line-height: 1.2; }
 .games :is([data-game=balloon], [data-game=reach], [data-game=squat], [data-game=still], [data-game=leg]) span { left: calc(25% + 20px); top: auto; bottom: 10px; max-width: calc(75% - 30px); }   /* clear of the character's head */
 .games b { display: block; font-size: 18px; font-weight: 700; }
 .games i { display: none; font-style: normal; }
 .games .cam { inset: auto auto 10px 10px; width: 25%; height: auto; aspect-ratio: 330 / 512; border-radius: 12px; border: 3px solid #fff; background: #fff; }
 .games button:not(.big):hover .cam { scale: 1; }
-.games [data-game=maze] .cam { left: auto; right: 10px; }   /* the ball starts at the bottom left */
+.games :is([data-game=maze], [data-game=obstacle]) .cam { left: auto; right: 10px; }   /* the player is on the left */
 /* The large game: its name and purpose under the picture, beside the person. */
 .games .big { --strip: clamp(112px, 9vw, 124px); }
 .games .big video:not(.cam) { height: calc(100% - var(--strip)); }
 .games .big span, .games .big[data-game] span { inset: auto 16px 0 calc(25% + 36px); display: flex; flex-direction: column; justify-content: center; height: var(--strip); max-width: none; padding: 0; border-radius: 0; background: none; color: #fff; }
-.games .big[data-game=maze] span { inset: auto calc(25% + 36px) 0 24px; }
+.games .big:is([data-game=maze], [data-game=obstacle]) span { inset: auto calc(25% + 36px) 0 24px; }
 .games .big .cam { left: 16px; bottom: 16px; border-radius: 18px; border-width: 4px; }
-.games .big[data-game=maze] .cam { left: auto; right: 16px; }
+.games .big:is([data-game=maze], [data-game=obstacle]) .cam { left: auto; right: 16px; }
 .games .big b { font-size: 26px; font-weight: 800; letter-spacing: -.02em; }
 .games .big i { display: block; margin-top: 3px; font-size: clamp(16px, 1.3vw, 18px); line-height: 1.35; }
 

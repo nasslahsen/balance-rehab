@@ -1,5 +1,5 @@
 import { useRef } from "react";
-import { Play, Sparkles } from "lucide-react";
+import { Play, Sparkles, Trophy } from "lucide-react";
 
 import { scoreColor } from "../../clinical/palette.js";
 import { Button } from "../../components/clinical/Button";
@@ -10,7 +10,8 @@ import { PatientBar } from "../patients/PatientBar.jsx";
 import { Sparkline } from "../patients/PatientTrend.jsx";
 import { DIFFICULTIES, DURATIONS_SECONDS, EXERCISE_IDS } from "./exerciseCatalog.js";
 import { ExercisePictogram } from "./ExercisePictogram.jsx";
-import { WorldBackdrop } from "./game/worlds.jsx";
+import stage from "../../assets/party/stage.webp";
+import { WorldPicture } from "./WorldPicture.jsx";
 import { isSimulated } from "./sessionResult.js";
 import { exerciseText, formatDuration, goalText } from "./text.js";
 
@@ -19,7 +20,7 @@ import { exerciseText, formatDuration, goalText } from "./text.js";
  * did at it; the cards the latest assessment points to carry their rank. The panel on the right
  * sets the level (with the suggested one marked and why) and the duration, and starts the run.
  */
-export function ExerciseStep({ t, patient, plan, program, suggestion, history, onChangePatient, onOpenRecord, onSelectExercise, onSelectDifficulty, onSelectDuration, onStart, onSimulate }) {
+export function ExerciseStep({ t, patient, plan, program, suggestion, history, onChangePatient, onOpenRecord, onSelectExercise, onSelectDifficulty, onSelectDuration, onParty, onStart, onSimulate }) {
   const copy = t.rehabExercises;
   const measured = history.filter((session) => !isSimulated(session) && session.score != null).sort((a, b) => new Date(a.createdAt) - new Date(b.createdAt));
   const rank = Object.fromEntries(program.map((item, index) => [item.gameType, { position: index + 1, reason: item.reason }]));
@@ -35,6 +36,17 @@ export function ExerciseStep({ t, patient, plan, program, suggestion, history, o
     <div className="grid gap-6 xl:grid-cols-[minmax(0,1fr)_380px]">
       <div className="min-w-0 space-y-6">
         <PatientBar t={t} patient={patient} detail={plural(t, copy.exerciseStep.runCount, measured.length)} onOpenRecord={onOpenRecord} onChange={onChangePatient} />
+
+        <button type="button" onClick={onParty} className="group relative flex min-h-36 w-full items-center overflow-hidden rounded-2xl text-left shadow-card sm:min-h-44">
+          <img src={stage} alt="" className="absolute inset-0 h-full w-full object-cover transition-transform duration-500 group-hover:scale-105" />
+          <span className="game-font relative m-3 max-w-xs rounded-2xl bg-white px-5 py-4 text-ink sm:m-5 sm:max-w-sm">
+            <span className="block text-xl font-black leading-6">{copy.party.title}</span>
+            <span className="mt-1 block text-sm font-semibold text-ink-2">{copy.party.teaser}</span>
+            <span className="mt-3 inline-flex items-center gap-2 rounded-full bg-accent px-4 py-1.5 text-sm font-extrabold text-on-accent">
+              <Trophy size={16} aria-hidden /> {copy.party.open}
+            </span>
+          </span>
+        </button>
 
         <div className="grid grid-cols-2 gap-3 lg:grid-cols-3 lg:gap-4">
           {ordered.map((id) => (
@@ -71,7 +83,7 @@ function ExerciseCard({ t, id, selected, recommended, runs, onSelect }) {
       className={`group flex flex-col overflow-hidden rounded-2xl border bg-surface text-left ${selected ? "border-accent ring-[3px] ring-accent" : "border-line hover:border-line-strong hover:shadow-card"}`}
     >
       <div className="relative h-24 w-full overflow-hidden sm:h-32">
-        <WorldBackdrop exerciseId={id} className="world-still h-full w-full transition-transform duration-500 group-hover:scale-105" />
+        <WorldPicture exerciseId={id} className="h-full w-full transition-transform duration-500 group-hover:scale-105" />
         <ExercisePictogram exerciseId={id} size={56} className="absolute bottom-2.5 left-3 ring-[3px] ring-white" />
       </div>
       <div className="flex w-full flex-1 flex-col px-3 pt-3 sm:px-4">
@@ -114,7 +126,7 @@ function SelectedExercise({ t, plan, suggestion, recommended, onSelectDifficulty
   const exercise = exerciseText(t, plan.gameType);
   return (
     <ClinicalCard className="overflow-hidden xl:sticky xl:top-6 xl:self-start">
-      <WorldBackdrop exerciseId={plan.gameType} className="world-still h-24 w-full" />
+      <WorldPicture exerciseId={plan.gameType} className="h-24 w-full" />
       <div className="px-5 pb-5">
         <div className="flex items-end gap-4">
           <ExercisePictogram exerciseId={plan.gameType} size={68} className="-mt-7 ring-4 ring-white" />

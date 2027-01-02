@@ -8,6 +8,7 @@ import { suggestLevel } from "./engine/suggestLevel.js";
 import { exerciseMeta } from "./exerciseCatalog.js";
 import { ExerciseStep } from "./ExerciseStep.jsx";
 import { latestAssessmentFor } from "./patientHistory.js";
+import { PartyStep } from "./party/PartyStep.jsx";
 import { PatientStep } from "./PatientStep.jsx";
 import { ReviewStep } from "./ReviewStep.jsx";
 import { toSessionPayload } from "./sessionResult.js";
@@ -15,11 +16,13 @@ import { visitPlan } from "../../clinical/visitPlan.js";
 import { TrainingStep } from "./TrainingStep.jsx";
 
 const STAGES = ["patient", "exercise", "training", "review"];
+const PARTY = "party";
 
 /**
  * A rehabilitation session: patient, exercise and level, the run, its review. The stage lives
  * in the URL (#/rehabGames, /exercise, /training, /review): Back during a run, from the app or
  * the browser, stops it and returns to the exercise; the review replaces the run in history.
+ * /party plays several exercises in a row as one party.
  */
 export function RehabilitationGamesPage({
   t,
@@ -42,7 +45,7 @@ export function RehabilitationGamesPage({
 }) {
   const copy = t.rehabExercises;
   const notify = useNotify();
-  const stage = STAGES.includes(routeStage) ? routeStage : "patient";
+  const stage = STAGES.includes(routeStage) || routeStage === PARTY ? routeStage : "patient";
   const [patientId, setPatientId] = useState(preselectedPatientId ?? null);
   const [gameType, setGameType] = useState("stability_challenge");
   const [difficulty, setDifficulty] = useState("intro");
@@ -93,7 +96,7 @@ export function RehabilitationGamesPage({
   }, [stage, patient, runId, result, onStageChange]);
 
   useEffect(() => {
-    onWorkflowFocusChange(stage === "training");
+    onWorkflowFocusChange(stage === "training" || stage === PARTY);
     return () => onWorkflowFocusChange(false);
   }, [onWorkflowFocusChange, stage]);
 
@@ -143,6 +146,22 @@ export function RehabilitationGamesPage({
     );
   }
 
+  if (stage === PARTY && patient) {
+    return (
+      <PartyStep
+        t={t}
+        patientId={patientId}
+        levelFor={(id) => suggestionFor(id).level}
+        canWrite={canWrite}
+        onSave={async (results) => {
+          for (const one of results) await onSaveRehabilitationSession(toSessionPayload(one));
+          notify(copy.party.savedNotice);
+        }}
+        onLeave={() => onBackTo("rehabGames/exercise")}
+      />
+    );
+  }
+
   const steps = [copy.steps.patient, copy.steps.exercise, copy.steps.training, copy.steps.review];
   return (
     <>
@@ -167,6 +186,7 @@ export function RehabilitationGamesPage({
           onSelectExercise={selectExercise}
           onSelectDifficulty={setDifficulty}
           onSelectDuration={setDurationSeconds}
+          onParty={() => onStageChange(PARTY)}
           onStart={() => startTraining(false)}
           onSimulate={() => startTraining(true)}
         />

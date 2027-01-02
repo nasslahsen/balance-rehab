@@ -17,13 +17,13 @@ export function drum(radius, color) {
   const shell = paint(color, { roughness: 0.35, emissive: color, emissiveIntensity: 0.15 });
   const chrome = paint("#FFD45C", { roughness: 0.25, metalness: 0.25 });
   group.add(solid(new CylinderGeometry(radius * 0.95, radius * 0.95, radius * 1.1, 44), shell, { turn: [Math.PI / 2, 0, 0], at: [0, 0, -radius * 0.5] }));
-  group.add(solid(new CylinderGeometry(radius * 0.96, radius * 0.96, 0.02, 44), paint("#FFFDF6"), { turn: [Math.PI / 2, 0, 0], at: [0, 0, radius * 0.07] }));
+  group.add(solid(new CylinderGeometry(radius * 0.96, radius * 0.96, 0.02, 44), paint("#FFE3BD"), { turn: [Math.PI / 2, 0, 0], at: [0, 0, radius * 0.07] }));
   for (const z of [0.06, -1.05]) group.add(solid(new TorusGeometry(radius * 0.96, radius * 0.075, 12, 48), chrome, { at: [0, 0, radius * z] }));
   for (let index = 0; index < 8; index += 1) {
     const angle = (index / 8) * Math.PI * 2;
     group.add(solid(new CapsuleGeometry(radius * 0.045, radius * 0.8, 6, 10), chrome, { at: [Math.cos(angle) * radius, Math.sin(angle) * radius, -radius * 0.5], turn: [Math.PI / 2, 0, 0] }));
   }
-  group.add(solid(new SphereGeometry(radius * 0.28, 24, 12), flat(color, 0.9), { at: [0, 0, radius * 0.1], size: [1, 1, 0.06], cast: false }));
+  group.add(solid(new SphereGeometry(radius * 0.42, 28, 14), flat(color), { at: [0, 0, radius * 0.07 + 0.01], size: [1, 1, 0.05], cast: false }));
   return group;
 }
 

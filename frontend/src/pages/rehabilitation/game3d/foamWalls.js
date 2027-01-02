@@ -54,6 +54,7 @@ export const FOAM_WALLS = {
   shirt: "#FF7A45",
   tail: "low",
   pitch: 0.13,
+  host: { wear: "gym" },
   frame: [[-1.35, 0.1], [1.35, 0.1], [0, -0.25], [-0.5, 2.15], [0.5, 2.15]].map(([x, y]) => new Vector3(x, y, 0)),
   success: (before, now, { posture }) => ({ point: new Vector3((posture?.hips.x ?? 0) + 0.75, 1.5, 0.5), color: PLAY.good }),
   adapt(posture, { body, dent = 0 }) {

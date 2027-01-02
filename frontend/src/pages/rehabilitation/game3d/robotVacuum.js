@@ -2,6 +2,7 @@ import { BoxGeometry, CapsuleGeometry, Color, CylinderGeometry, Group, Instanced
 import { RoundedBoxGeometry } from "three/addons/geometries/RoundedBoxGeometry.js";
 
 import { flat, glow, paint, solid } from "./kit.js";
+import { createHosting } from "./host.js";
 import { Tabby } from "./tabby.js";
 
 // The maze, as a game: the balance board has become a robot vacuum. The player and the cat ride it
@@ -100,15 +101,12 @@ export function vacuum(rider, board) {
   friend.object.scale.setScalar(0.62);
   friend.object.rotation.y = Math.PI - 0.5;
   rider.add(friend.object);
-  let before = 0;
-  let joy = 0;
-  return ({ time, dt, hits }) => {
-    if (hits > before) joy = 1.3;
-    before = hits;
-    joy = Math.max(0, joy - dt);
+  const hosting = createHosting();
+  return (state) => {
+    const { time } = state;
     brushes.forEach(({ brush, side }) => (brush.rotation.y = time * 9 * side));
     // Paws in the air for every cookie.
-    friend.pose({ mood: "bliss", cheer: Math.min(1, joy * 4, (1.3 - joy) * 6) }, time);
+    friend.pose({ ...hosting(state), hop: 0 }, time);
   };
 }
 

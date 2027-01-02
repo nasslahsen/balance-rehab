@@ -55,6 +55,7 @@ export const PANCAKE_TOWER = {
   shirt: "#FF7A45",
   tail: "low",
   pitch: 0.1,
+  host: { wear: "cook" },
   // The tower needs room above the head.
   frame: [[-1.2, 0.1], [1.2, 0.1], [0, -0.2], [-0.5, 2.55], [0.5, 2.55]].map(([x, y]) => new Vector3(x, y, 0)),
   /** The arms go out like those of a tightrope walker, and work against the sway. */

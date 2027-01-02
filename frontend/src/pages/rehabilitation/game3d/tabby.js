@@ -438,12 +438,12 @@ export class Tabby {
       const up = Math.max(cheer, MathUtils.clamp(index ? -wave : wave, 0, 1));
       const aim = MathUtils.clamp(index ? -point : point, 0, 1);
       arm.visible = !hide && !hides.includes(index ? "right" : "left");
-let forward = -up * 0.75 - aim * 0.25;
+      let forward = -up * 0.75 - aim * 0.25;
       let out = up * (2.35 + Math.sin(time * 9 + (cheer ? index * 2 : 0)) * 0.16) + aim * (1.72 + Math.sin(time * 5) * 0.04);
       if (drum) forward = -drum * (1.15 + Math.max(0, Math.sin(time * 9 + index * Math.PI)) * 0.5);
-      if (drum) out = 0.16;
-      if (press) out = 2.1 + Math.sin(time * 2.6) * 0.25;
-      if (bat && !index) out = 2 + Math.sin(time * 5) * 0.25;
+      if (drum) out = 0.16 * drum;
+      if (press) out = press * (2.1 + Math.sin(time * 2.6) * 0.25);
+      if (bat && !index) out = bat * (2 + Math.sin(time * 5) * 0.25);
       arm.rotation.set(forward, 0, side * out);
     });
   }

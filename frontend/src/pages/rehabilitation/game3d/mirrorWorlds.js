@@ -21,6 +21,7 @@ export const MIRROR_WORLDS = {
     shirt: "#FF7A45",
     success: handSuccess,
     look: lookAtTarget,
+    host: { wear: "balloon", floor: -0.19 },
     build({ scene, random }) {
       stand(scene, "#FFFFFF");
       // A park: a round white square in a mown lawn.

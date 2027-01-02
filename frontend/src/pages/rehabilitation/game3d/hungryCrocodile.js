@@ -51,6 +51,7 @@ export const HUNGRY_CROCODILE = {
   light: { sun: "#FFF5E0", strength: 2.1, sky: "#F2FBFF", ground: "#C6EBCB", at: [2.2, 4.4, 4] },
   shirt: "#FF7A45",
   pitch: 0.2,
+  host: { wear: "explorer", floor: -0.75 },
   frame: [[-1.25, -0.2], [1.25, -0.2], [0, -0.75], [-0.5, 1.98], [0.5, 1.98]].map(([x, y]) => new Vector3(x, y, 0)),
   adapt(posture, { view, body }) {
     const lifted = body.feet.left.lift > 0.05 || body.feet.right.lift > 0.05;

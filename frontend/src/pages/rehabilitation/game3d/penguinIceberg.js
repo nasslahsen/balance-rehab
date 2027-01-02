@@ -65,6 +65,7 @@ export const PENGUIN_ICEBERG = {
   light: { sun: "#FFF6E6", strength: 2.1, sky: "#EFF9FF", ground: "#CDEBFA", at: [-3, 6, 4] },
   shirt: "#FF7A45",
   pitch: 0.34,
+  host: { wear: "winter", floor: -0.9 },
   size: 0.86,
   look: new Vector3(0, 0.2, 0),
   frame: [[-2.7, 0, 0], [2.7, 0, 0], [0, -0.1, 2.6], [-1, 2.2, -1], [1, 2.2, -1]].map((point) => new Vector3(...point)),

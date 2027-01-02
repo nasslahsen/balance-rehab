@@ -3,6 +3,7 @@ import { Color, DirectionalLight, Fog, Group, HemisphereLight, PCFSoftShadowMap,
 import { PLAY } from "../../../clinical/palette.js";
 import { readBody, restPosture } from "./bodyPose.js";
 import { Buddy, PEOPLE } from "./buddy.js";
+import { Host } from "./host.js";
 import { Bursts, dice, skyTexture } from "./kit.js";
 import { MIRROR_WORLDS } from "./mirrorWorlds.js";
 import { mirrorPosture, riderPosture } from "./postures.js";
@@ -65,6 +66,8 @@ export class GameStage {
     }
     this.scene.add(this.rider);
     this.updateWorld = this.world.build({ scene: this.scene, random: dice(7), rider: this.rider, player: this.player });
+    this.host = !portrait && this.world.host ? new Host(this.world.host) : null;
+    if (this.host) this.scene.add(this.host.object);
     this.bursts = new Bursts(this.scene);
     this.pose = null;
     this.rest = null;
@@ -134,6 +137,7 @@ export class GameStage {
       shift += ((box.low + foot - spare * 0.4) * far * Math.tan(((camera.fov / 2) * Math.PI) / 180)) / 1;
     }
     fits(far, shift);
+    this.host?.place(camera);
     this.halfWidth = far * Math.tan(((camera.fov / 2) * Math.PI) / 180) * camera.aspect;
   }
 
@@ -156,6 +160,7 @@ export class GameStage {
     state.rider = this.ride ? this.rider.position : null;
     state.hits = hits;
     this.updateWorld(state);
+    this.host?.update(state);
     if (hits > this.hits && view) {
       this.player.cheer();
       const burst = this.world.success?.(this.view, view, state);

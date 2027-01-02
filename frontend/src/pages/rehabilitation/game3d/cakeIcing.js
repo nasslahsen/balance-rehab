@@ -54,6 +54,7 @@ export const CAKE_ICING = {
   light: { sun: "#FFF4E2", strength: 2, sky: "#FFF8F0", ground: "#FFDCC8", at: [3, 7, 3.4] },
   shirt: "#FF7A45",
   pitch: 0.52,
+  host: { wear: "baker", floor: -0.1, leg: 3 },
   size: 0.72,
   frame: [...courseFrame, ground({ x: -0.3, y: 0.5 }, 2), ground({ x: 0.3, y: 0.5 }, 2)],
   place: (view) => view.markers[0]?.point,

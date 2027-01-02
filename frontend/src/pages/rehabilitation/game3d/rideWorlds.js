@@ -5,7 +5,9 @@ import { CAKE_ICING } from "./cakeIcing.js";
 import { METRES, courseFrame, courseSuccess, ground, guide, ribbon, trailAhead } from "./course.js";
 import { PLAY, balanceBoard, bush, cloud, glow, groundDisc, mountain, paint, pine, solid, tree, water } from "./kit.js";
 import { PENGUIN_ICEBERG } from "./penguinIceberg.js";
+import { createHosting } from "./host.js";
 import { crowdPosture } from "./postures.js";
+import { Tabby } from "./tabby.js";
 import { CRUMB, ROOM_LIGHT, cookies, livingRoom, messyRoom, vacuum } from "./robotVacuum.js";
 
 // The four steered games. The player rides, seen from behind, over a ground on which the field of
@@ -105,6 +107,13 @@ export const RIDE_WORLDS = {
       paddle.add(solid(new CylinderGeometry(0.014, 0.014, 1.9, 12), "#F2F4F7", { turn: [0, 0, Math.PI / 2] }));
       for (const side of [-1, 1]) paddle.add(solid(new SphereGeometry(0.2, 20, 12), "#FFC93C", { at: [side * 1.02, 0, 0], size: [1.05, 0.52, 0.1] }));
       player.object.add(paddle);
+      // Silver is the lookout, at the back of the boat.
+      const lookout = new Tabby();
+      lookout.object.position.set(0, -0.02, 0.72);
+      lookout.object.scale.setScalar(0.62);
+      lookout.object.rotation.y = -0.35;
+      rider.add(lookout.object);
+      const hosting = createHosting("sailor");
 
       const river = water({ width: 7.6, depth: 46, deep: "#37B8EE", light: "#E4FAFF", flow: [0, 0.9], scale: 0.9 });
       river.position.set(0, -0.11, -14);
@@ -181,6 +190,7 @@ export const RIDE_WORLDS = {
       let cheer = 0;
       let before = 0;
       return ({ view, elapsed, time, dt, steer, hits }) => {
+        lookout.pose({ ...hosting({ hits, elapsed, dt }), hop: 0 }, time);
         if (hits > before) {
           cheer = 1.5;
           fans.forEach((fan) => fan.cheer(1.5));

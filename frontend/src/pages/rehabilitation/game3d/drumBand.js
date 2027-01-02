@@ -76,6 +76,7 @@ export const DRUM_BAND = {
   shirt: "#FF7A45",
   success: handSuccess,
   look: lookAtTarget,
+  host: { wear: "drummer", floor: -0.21 },
   build({ scene }) {
     stand(scene, "#FFFFFF");
     // The stage: boards, a round wall of light and curtains.

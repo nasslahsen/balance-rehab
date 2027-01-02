@@ -86,10 +86,10 @@ export const PANCAKE_TOWER = {
       scene.add(one);
     }
     const drift = clouds(scene, random, [[-5, 3.4, -14, 1], [4.6, 3.9, -16, 1.2], [0.4, 5.2, -20, 1.5]]);
-    const watch = crowd(scene, [[1.75, -2.7, 2], [2.75, -3, 1], [-2.9, -3.1, 4], [3.9, -2.8, 5]]);
+    const watch = crowd(scene, [[1.75, -2.7, 7], [2.75, -3, 6], [-2.9, -3.1, 4], [3.9, -2.8, 8]]);
 
     // The cook at the griddle.
-    const cook = new Buddy({ ...PEOPLE[3], glasses: false, shirt: "#FFFFFF", sole: "#2F3E63", hat: true, seed: 2 });
+    const cook = new Buddy({ ...PEOPLE[2], shirt: "#FFFFFF", accent: "#FF7A45", hat: true, seed: 2 });
     cook.object.position.copy(COOK);
     cook.object.rotation.y = 0.45;
     const pan = new Group();

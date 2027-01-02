@@ -113,7 +113,7 @@ export const DRUM_BAND = {
         pose.arms.Right.tip.set(-0.36, 1 + Math.cos(time * 15) * 0.1, 0.3);
       },
     };
-    const band = [[-2.1, -2.5, 1, "keys"], [2.1, -2.5, 2, "guitar"], [-1.15, -3.4, 3, "trumpet"], [1.2, -3.4, 4, "shaker"], [-3.2, -3.1, 5, "guitar"]].map(([x, z, who, kind], index) => {
+    const band = [[-2.1, -2.5, 9, "keys"], [2.1, -2.5, 4, "guitar"], [-1.15, -3.4, 7, "trumpet"], [1.2, -3.4, 5, "shaker"], [-3.2, -3.1, 1, "guitar"]].map(([x, z, who, kind], index) => {
       const one = new Buddy({ ...PEOPLE[who], seed: who });
       one.object.position.set(x, FLOOR - 0.08, z);
       one.object.rotation.y = -x * 0.1;

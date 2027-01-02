@@ -336,30 +336,23 @@
     },
     "party": {
       "title": "Pancake Party",
-      "teaser": "Lancez le dé, jouez à de petits jeux contre trois adversaires et portez vos prix sur la tête.",
+      "teaser": "Enchaînez de petits jeux contre trois adversaires et portez vos prix sur la tête.",
       "open": "Lancer une partie",
-      "intro": "Faites le tour de l’île avec trois adversaires. Chaque étape est un mini-jeu, et l’on gagne des pancakes, à porter sur la tête.",
-      "gamesTitle": "Jeux du plateau",
-      "gamesHint": "Désactivez les jeux qui ne conviennent pas à ce patient aujourd’hui. Gardez-en au moins trois.",
-      "length": "Durée",
-      "roundsCount": "{count} jeux",
+      "intro": "Silver le chat anime de petits jeux contre trois adversaires. On gagne des pancakes, à porter sur la tête.",
+      "gamesTitle": "Choisissez les jeux",
+      "gamesHint": "Touchez-les dans l’ordre où vous voulez jouer. Laissez de côté ceux qui ne conviennent pas à ce patient aujourd’hui.",
       "start": "Commencer la partie",
       "leave": "Quitter la partie",
       "back": "Retour aux règles",
       "finish": "Terminé !",
-      "round": "Manche {round} sur {rounds}",
-      "roll": "Lancer le dé",
-      "rolling": "En route",
       "miniGame": "Mini-jeu {round} sur {rounds}",
       "play": "Jouer",
-      "swap": "Un autre jeu",
       "safety": "Gardez une chaise ou une barre à portée de main.",
       "resultsLabel": "Résultat du mini-jeu",
       "standingsLabel": "Classement",
       "raceLabel": "Course contre les trois adversaires",
       "rivalsNote": "Le pourcentage est le taux de réussite. Les adversaires sont joués par l’ordinateur.",
       "toPodium": "Voir le podium",
-      "nextRound": "Manche suivante",
       "youWin": "Vous gagnez !",
       "rivalWins": "{name} gagne !",
       "yourGames": "Vos jeux",
@@ -387,8 +380,8 @@
       },
       "racers": {
         "you": "Vous",
-        "zuzu": "Zuzu",
         "kiko": "Kiko",
+        "mocha": "Mocha",
         "bo": "Bo"
       },
       "games": {
@@ -429,7 +422,9 @@
           "how": "Déplacez-vous sur le côté et pagayez par chaque passage."
         }
       },
-      "host": "Le chat, hôte de la partie"
+      "host": "Silver le chat, hôte de la partie",
+      "later": "Plus tard",
+      "next": "Ensuite : {game}"
     }
   }
 }

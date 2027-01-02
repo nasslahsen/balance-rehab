@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useState } from "react";
-import { Camera, Check, Dices, Play, Save, Shuffle, Trophy } from "lucide-react";
+import { ArrowRight, Camera, Clock, Play, Save, Trophy } from "lucide-react";
 
 import bliss from "../../../assets/party/cat-bliss.webp";
 import hello from "../../../assets/party/cat-hello.webp";
@@ -12,7 +12,7 @@ import { exerciseText, goalText } from "../text.js";
 import { Toolbar, ToolbarButton } from "../Toolbar.jsx";
 import { TrainingStep } from "../TrainingStep.jsx";
 import { WorldPicture } from "../WorldPicture.jsx";
-import { MIN_GAMES, PARTY_SECONDS, ROUND_CHOICES, YOU, createParty, isLastRound, rivalShares, rollTurn, settleRound, standings, swapGame, turnSeconds } from "./partyGame.js";
+import { FIRST_GAMES, PARTY_SECONDS, YOU, createParty, currentGame, isOver, playLater, rivalShares, settleRound, standings } from "./partyGame.js";
 import { PartyView } from "./PartyView.jsx";
 import { RacerFace } from "./RacerFace.jsx";
 import { RaceTrack } from "./RaceTrack.jsx";
@@ -25,31 +25,26 @@ function BigButton({ tone = "main", className = "", ...props }) {
 }
 
 /**
- * Several exercises in a row, played as a board game: roll, move, a mini game, its winners, and a
+ * Several exercises in a row, played as a party: each is a mini game with its winners, and there is a
  * podium at the end. Each mini game is an ordinary run of its exercise at the level suggested for
  * this patient, so it is measured, scored and saved like any other run.
  */
 export function PartyStep({ t, patientId, levelFor, canWrite, onSave, onLeave }) {
   const copy = t.rehabExercises;
   const text = copy.party;
-  // setup, board, turn, howto, play, scores, podium
+  // setup, howto, play, scores, podium
   const [phase, setPhase] = useState("setup");
-  const [party, setParty] = useState(() => createParty({ games: EXERCISE_IDS, rounds: ROUND_CHOICES[0] }));
+  const [party, setParty] = useState(() => createParty(FIRST_GAMES));
   const [simulated, setSimulated] = useState(false);
   const [rivals, setRivals] = useState([]);
   const [finished, setFinished] = useState(false);
   const [run, setRun] = useState(0);
   const [partyNumber, setPartyNumber] = useState(0);
-  const game = party.turn?.game;
-  const plan = useMemo(() => (game ? { patientId, gameType: game, difficulty: levelFor(game), durationSeconds: PARTY_SECONDS } : null), [game, levelFor, patientId]);
+  // The results are about the game that was just played, everything else about the next one.
+  const round = party.results.length + (phase === "scores" || finished ? 0 : 1);
+  const game = party.games[Math.min(round, party.games.length) - 1];
+  const plan = useMemo(() => ({ patientId, gameType: game, difficulty: levelFor(game), durationSeconds: PARTY_SECONDS }), [game, levelFor, patientId]);
   const name = (id) => text.racers[id];
-
-  // The pieces walk on the clock of the picture; then the mini game is announced.
-  useEffect(() => {
-    if (phase !== "turn") return undefined;
-    const timer = window.setTimeout(() => setPhase("howto"), turnSeconds(party.turn) * 1000);
-    return () => window.clearTimeout(timer);
-  }, [phase, party.turn]);
 
   useEffect(() => {
     if (!finished) return undefined;
@@ -60,16 +55,16 @@ export function PartyStep({ t, patientId, levelFor, canWrite, onSave, onLeave })
     return () => window.clearTimeout(timer);
   }, [finished]);
 
-  const begin = ({ games, rounds, simulation }) => {
-    setParty(createParty({ games, rounds }));
+  const begin = (games, simulation) => {
+    setParty(createParty(games));
     setPartyNumber((number) => number + 1);
     setSimulated(simulation);
-    setPhase("board");
+    setPhase("howto");
   };
-  const roll = () => {
-    setParty((current) => rollTurn(current));
+  const play = () => {
     setRivals(rivalShares());
-    setPhase("turn");
+    setRun((number) => number + 1);
+    setPhase("play");
   };
   const complete = (result) => {
     setParty((current) => settleRound(current, result, rivals));
@@ -77,12 +72,12 @@ export function PartyStep({ t, patientId, levelFor, canWrite, onSave, onLeave })
   };
 
   const ranks = standings(party);
-  const scene = phase === "setup" ? "board" : phase === "howto" || phase === "play" ? "turn" : phase;
   const covered = phase === "howto" || phase === "play";
+  const scene = phase === "scores" || phase === "podium" ? phase : "welcome";
 
   return (
     <div className="game-font relative h-dvh overflow-hidden bg-play-frame text-ink">
-      <PartyView key={partyNumber} party={party} phase={scene} sceneKey={`${scene}-${party.round}`} hidden={covered} />
+      <PartyView key={partyNumber} party={party} phase={scene} sceneKey={`${scene}-${party.results.length}`} hidden={covered} />
 
       {phase === "play" ? (
         <div className="absolute inset-0 z-20 overflow-y-auto">
@@ -113,28 +108,9 @@ export function PartyStep({ t, patientId, levelFor, canWrite, onSave, onLeave })
 
       {phase === "setup" ? <Setup t={t} levelFor={levelFor} onBegin={begin} /> : null}
 
-      {phase === "board" || phase === "turn" || phase === "scores" ? <Racers party={party} ranks={ranks} name={name} text={text} t={t} moving={phase === "turn"} /> : null}
+      {phase === "scores" ? <Racers party={party} ranks={ranks} name={name} text={text} t={t} /> : null}
 
-      {phase === "board" ? (
-        <Foot title={interpolate(text.round, { round: party.round + 1, rounds: party.rounds })}>
-          <BigButton onClick={roll} autoFocus className="min-h-16 px-10 text-2xl">
-            <Dices size={28} aria-hidden /> {text.roll}
-          </BigButton>
-        </Foot>
-      ) : null}
-
-      {phase === "howto" ? (
-        <HowTo
-          t={t}
-          plan={plan}
-          party={party}
-          onPlay={() => {
-            setRun((number) => number + 1);
-            setPhase("play");
-          }}
-          onSwap={party.games.length > party.results.length + 1 ? () => setParty(swapGame) : null}
-        />
-      ) : null}
+      {phase === "howto" ? <HowTo t={t} plan={plan} round={round} rounds={party.games.length} onPlay={play} onLater={round < party.games.length ? () => setParty(playLater) : null} /> : null}
 
       {phase === "scores" ? (
         <Foot title={text.games[game].name}>
@@ -148,8 +124,8 @@ export function PartyStep({ t, patientId, levelFor, canWrite, onSave, onLeave })
             ))}
           </ol>
           <p className="text-center text-xs font-semibold text-ink-3">{text.rivalsNote}</p>
-          <BigButton autoFocus onClick={() => setPhase(isLastRound(party) ? "podium" : "board")}>
-            {isLastRound(party) ? <Trophy size={22} aria-hidden /> : <Dices size={22} aria-hidden />} {isLastRound(party) ? text.toPodium : text.nextRound}
+          <BigButton autoFocus onClick={() => setPhase(isOver(party) ? "podium" : "howto")}>
+            {isOver(party) ? <Trophy size={22} aria-hidden /> : <ArrowRight size={22} aria-hidden />} {isOver(party) ? text.toPodium : interpolate(text.next, { game: text.games[currentGame(party)].name })}
           </BigButton>
         </Foot>
       ) : null}
@@ -159,7 +135,7 @@ export function PartyStep({ t, patientId, levelFor, canWrite, onSave, onLeave })
   );
 }
 
-/** The panel at the foot of the board and of the results. */
+/** The panel at the foot of the results. */
 function Foot({ title, children }) {
   return (
     <div className="absolute inset-x-3 bottom-4 z-10 flex justify-center">
@@ -171,7 +147,7 @@ function Foot({ title, children }) {
   );
 }
 
-function Racers({ party, ranks, name, text, t, moving }) {
+function Racers({ party, ranks, name, text, t }) {
   return (
     <ul className="absolute inset-x-3 top-16 z-10 grid grid-cols-4 gap-1.5 sm:left-auto sm:right-3 sm:top-3 sm:flex sm:gap-2" aria-label={text.standingsLabel}>
       {party.racers.map((racer, index) => (
@@ -179,8 +155,7 @@ function Racers({ party, ranks, name, text, t, moving }) {
           <RacerFace id={racer.id} className="h-10 w-10 sm:h-12 sm:w-12" />
           <span className="text-center sm:text-left">
             <span className="block text-xs font-extrabold leading-4 sm:text-sm">{name(racer.id)}</span>
-            {/* While the pieces move, the picture tells what changes. */}
-            <span className="block text-xs font-bold leading-4 tabular-nums text-ink-2">{moving ? text.rolling : party.round === 0 ? plural(t, text.pancakes, 0) : `${text.places[ranks[index]]} · ${plural(t, text.pancakes, racer.pancakes)}`}</span>
+            <span className="block text-xs font-bold leading-4 tabular-nums text-ink-2">{text.places[ranks[index]]} · {plural(t, text.pancakes, racer.pancakes)}</span>
           </span>
         </li>
       ))}
@@ -191,10 +166,9 @@ function Racers({ party, ranks, name, text, t, moving }) {
 function Setup({ t, levelFor, onBegin }) {
   const copy = t.rehabExercises;
   const text = copy.party;
-  const [games, setGames] = useState(EXERCISE_IDS);
-  const [rounds, setRounds] = useState(ROUND_CHOICES[0]);
-  const toggle = (id) => setGames((current) => (current.includes(id) ? (current.length > MIN_GAMES ? current.filter((one) => one !== id) : current) : EXERCISE_IDS.filter((one) => one === id || current.includes(one))));
-  const begin = (simulation) => onBegin({ games, rounds, simulation });
+  // In the order in which they will be played.
+  const [games, setGames] = useState(FIRST_GAMES);
+  const toggle = (id) => setGames((current) => (current.includes(id) ? current.filter((one) => one !== id) : [...current, id]));
   return (
     <div className="absolute inset-0 z-10 overflow-y-auto px-3 pb-4 pt-16 sm:p-6 sm:pt-16 lg:flex lg:items-center lg:pt-6">
       <section className="relative rounded-[32px] border-4 border-play-frame bg-white p-4 shadow-card sm:p-6 lg:max-w-[540px]">
@@ -206,7 +180,8 @@ function Setup({ t, levelFor, onBegin }) {
         <p className="text-sm font-semibold text-ink-2">{text.gamesHint}</p>
         <div role="group" aria-label={text.gamesTitle} className="mt-2 grid clear-both grid-cols-3 gap-2">
           {EXERCISE_IDS.map((id) => {
-            const on = games.includes(id);
+            const place = games.indexOf(id) + 1;
+            const on = place > 0;
             return (
               <button key={id} type="button" aria-pressed={on} onClick={() => toggle(id)} className={`relative overflow-hidden rounded-2xl border-4 text-left ${on ? "border-accent" : "border-line"}`}>
                 <WorldPicture exerciseId={id} className={`h-16 w-full sm:h-20 ${on ? "" : "opacity-40 grayscale"}`} />
@@ -215,8 +190,8 @@ function Setup({ t, levelFor, onBegin }) {
                   <span className="block text-2xs font-bold text-ink-3">{copy.difficultyLevels[levelFor(id)]}</span>
                 </span>
                 {on ? (
-                  <span className="absolute right-1 top-1 grid h-6 w-6 place-items-center rounded-full bg-accent text-on-accent">
-                    <Check size={15} strokeWidth={4} aria-hidden />
+                  <span className="absolute right-1 top-1 grid h-7 w-7 place-items-center rounded-full border-2 border-white bg-accent text-sm font-black tabular-nums text-on-accent">
+                    {place}
                   </span>
                 ) : null}
               </button>
@@ -224,19 +199,11 @@ function Setup({ t, levelFor, onBegin }) {
           })}
         </div>
 
-        <div className="mt-4 flex flex-wrap items-center gap-2" role="group" aria-label={text.length}>
-          <span className="mr-1 text-lg font-black">{text.length}</span>
-          {ROUND_CHOICES.map((count) => (
-            <button key={count} type="button" aria-pressed={rounds === count} onClick={() => setRounds(count)} className={`min-h-11 rounded-full border-4 px-4 text-sm font-extrabold ${rounds === count ? "border-accent bg-accent-subtle" : "border-line"}`}>
-              {interpolate(text.roundsCount, { count })}
-            </button>
-          ))}
-        </div>
         <div className="mt-4 flex flex-wrap gap-2">
-          <BigButton onClick={() => begin(false)} className="flex-auto">
+          <BigButton disabled={!games.length} onClick={() => onBegin(games, false)} className="flex-auto">
             <Camera size={22} aria-hidden /> {text.start}
           </BigButton>
-          <BigButton tone="plain" onClick={() => begin(true)} className="flex-auto">
+          <BigButton tone="plain" disabled={!games.length} onClick={() => onBegin(games, true)} className="flex-auto">
             {copy.preview.simulate}
           </BigButton>
         </div>
@@ -246,7 +213,7 @@ function Setup({ t, levelFor, onBegin }) {
 }
 
 /** The splash before a mini game: its picture, what to do, what it trains, and the goal at this level. */
-function HowTo({ t, plan, party, onPlay, onSwap }) {
+function HowTo({ t, plan, round, rounds, onPlay, onLater }) {
   const copy = t.rehabExercises;
   const text = copy.party;
   const meta = exerciseMeta(plan.gameType);
@@ -257,10 +224,10 @@ function HowTo({ t, plan, party, onPlay, onSwap }) {
       <div className="mx-auto flex min-h-full max-w-6xl flex-col justify-center gap-5 px-4 pb-6 pt-16 lg:flex-row lg:items-center lg:gap-10 lg:px-8">
         <div className="game-pop-in relative lg:flex-1">
           <WorldPicture exerciseId={plan.gameType} loading="eager" className="aspect-[16/10] max-h-[34dvh] w-full -rotate-2 rounded-[32px] border-8 border-white shadow-card lg:max-h-none" />
-          <img src={party.round % 2 ? hello : tongue} alt={text.host} className="absolute -bottom-8 -right-1 h-32 w-auto sm:-right-6 sm:h-52 lg:-bottom-14 lg:h-64" />
+          <img src={round % 2 ? hello : tongue} alt={text.host} className="absolute -bottom-8 -right-1 h-32 w-auto sm:-right-6 sm:h-52 lg:-bottom-14 lg:h-64" />
         </div>
         <div className="lg:flex-1">
-          <p className="inline-block rounded-full bg-white px-4 py-1 text-base font-extrabold">{interpolate(text.miniGame, { round: party.round, rounds: party.rounds })}</p>
+          <p className="inline-block rounded-full bg-white px-4 py-1 text-base font-extrabold">{interpolate(text.miniGame, { round, rounds })}</p>
           <h1 className="game-word mt-2 pl-2 text-5xl font-black leading-none sm:text-7xl">{game.name}</h1>
           <div className="mt-4 rounded-[28px] bg-white p-5 shadow-card">
             <p className="text-xl font-extrabold leading-7 sm:text-2xl sm:leading-8">{game.how}</p>
@@ -275,9 +242,9 @@ function HowTo({ t, plan, party, onPlay, onSwap }) {
             <BigButton onClick={onPlay} autoFocus className="min-h-16 flex-auto text-2xl sm:flex-none sm:px-12">
               <Play size={26} fill="currentColor" aria-hidden /> {text.play}
             </BigButton>
-            {onSwap ? (
-              <BigButton tone="plain" onClick={onSwap} className="flex-auto sm:flex-none">
-                <Shuffle size={20} aria-hidden /> {text.swap}
+            {onLater ? (
+              <BigButton tone="plain" onClick={onLater} className="flex-auto sm:flex-none">
+                <Clock size={20} aria-hidden /> {text.later}
               </BigButton>
             ) : null}
           </div>

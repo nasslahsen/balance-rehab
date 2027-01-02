@@ -22,7 +22,7 @@ const PARTY = "party";
  * A rehabilitation session: patient, exercise and level, the run, its review. The stage lives
  * in the URL (#/rehabGames, /exercise, /training, /review): Back during a run, from the app or
  * the browser, stops it and returns to the exercise; the review replaces the run in history.
- * /party plays several exercises in a row as one board game.
+ * /party plays several exercises in a row as one party.
  */
 export function RehabilitationGamesPage({
   t,

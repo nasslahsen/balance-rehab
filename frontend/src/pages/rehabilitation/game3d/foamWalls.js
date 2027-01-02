@@ -90,7 +90,7 @@ export const FOAM_WALLS = {
     for (const side of [-1, 1]) {
       for (let row = 0; row < 3; row += 1) scene.add(solid(new RoundedBoxGeometry(7, 0.55, 1.1, 4, 0.1), paint(["#FFFFFF", "#DCEFFF", "#C4E2FB"][row]), { at: [side * 6.1, -0.35 + row * 0.5, -5.2 - row * 1.1] }));
     }
-    const watch = crowd(scene, [[-3.3, -4.9, 1], [-4.5, -4.9, 2], [3.3, -4.9, 4], [4.5, -4.9, 3], [-3.8, -6, 5], [3.9, -6, 2]]);
+    const watch = crowd(scene, [[-3.3, -4.9, 1], [-4.5, -4.9, 8], [3.3, -4.9, 4], [4.5, -4.9, 5], [-3.8, -6, 7], [3.9, -6, 9]]);
     for (const child of scene.children) if (child.children.length > 8 && child.position.z < -4.5 && Math.abs(child.position.x) > 3) child.position.y = child.position.z < -5.5 ? 0.42 : -0.08;
 
     let wall = null;

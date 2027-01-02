@@ -100,8 +100,8 @@ export const CAKE_ICING = {
       }
     }
     // Little bakers around the cake.
-    const fans = [[-3.9, -3.9, 1], [-1.7, -4.9, 3], [1.5, -5, 4], [3.9, -4, 2], [-5.2, -1, 5], [5.2, -1.2, 1]].map(([x, z, who]) => {
-      const fan = new Buddy({ ...PEOPLE[who], hat: who !== 1, seed: who + x });
+    const fans = [[-3.9, -3.9, 7], [-1.7, -4.9, 5], [1.5, -5, 9], [3.9, -4, 2], [-5.2, -1, 6], [5.2, -1.2, 8]].map(([x, z, who]) => {
+      const fan = new Buddy({ ...PEOPLE[who], hat: who < 7, seed: who + x });
       fan.object.position.set(x, TABLE, z);
       fan.object.scale.setScalar(1.25);
       fan.object.rotation.y = Math.atan2(-x, -z + 2);

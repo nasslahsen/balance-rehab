@@ -88,7 +88,7 @@ export const PENGUIN_ICEBERG = {
     }
     const floats = [];
     const fans = [];
-    for (const [x, z, radius, who] of [[-4.9, -3.6, 1.05, [1, 3]], [4.9, -3.7, 1.05, [2, 4]], [-5.6, 1.2, 0.7, []], [5.7, 1.4, 0.75, []], [0.4, -6.6, 0.95, [5]]]) {
+    for (const [x, z, radius, who] of [[-4.9, -3.6, 1.05, [1, 3]], [4.9, -3.7, 1.05, [7, 6]], [-5.6, 1.2, 0.7, []], [5.7, 1.4, 0.75, []], [0.4, -6.6, 0.95, [9]]]) {
       const floe = iceShape(radius, "#E3F2F9", 0.6);
       floe.position.set(x, -0.5, z);
       who.forEach((id, index) => {

@@ -85,7 +85,7 @@ export const HUNGRY_CROCODILE = {
       if (bloom) for (let index = 0; index < 8; index += 1) scene.add(solid(new SphereGeometry(0.1, 14, 10), "#FF9DB5", { at: [x + Math.sin(index * 0.785) * 0.09, POND + 0.12, z + Math.cos(index * 0.785) * 0.09], turn: [Math.cos(index * 0.785) * 0.7, 0, -Math.sin(index * 0.785) * 0.7], size: [0.5, 1, 0.5] }));
     }
     const drift = clouds(scene, random, [[-5, 3.2, -13, 1], [4.8, 3.7, -15, 1.2]]);
-    const watch = crowd(scene, [[-2.5, -4.9, 2], [-1.4, -5.1, 4], [1.5, -5.1, 5], [2.6, -4.9, 1], [3.7, -5, 3]]);
+    const watch = crowd(scene, [[-2.5, -4.9, 2], [-1.4, -5.1, 8], [1.5, -5.1, 6], [2.6, -4.9, 9], [3.7, -5, 3]]);
 
     const croc = crocodile();
     croc.group.position.set(0.95, POND + 0.12, 0.55);

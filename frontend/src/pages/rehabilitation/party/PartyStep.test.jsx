@@ -21,16 +21,16 @@ it.each(["en", "fr"])("plays a whole party and saves its measured runs (%s)", as
   const onSave = vi.fn().mockResolvedValue();
   render(<PartyStep t={t} patientId={3} levelFor={() => "standard"} canWrite onSave={onSave} onLeave={vi.fn()} />);
 
-  // One game is left out, for this patient.
-  press(new RegExp(text.games.single_leg_balance.name));
+  // The games are played in the order in which they are chosen; one of the first three is left out.
+  press(new RegExp(text.games.reach_touch.name));
+  press(new RegExp(text.games.squat_trainer.name));
+  const order = ["stability_challenge", "obstacle_avoidance", "squat_trainer"];
   press(t.rehabExercises.preview.simulate);
   for (let round = 1; round <= 3; round += 1) {
-    press(text.roll);
-    await wait(8);
-    expect(screen.queryByText(text.games.single_leg_balance.how)).not.toBeInTheDocument();
+    expect(screen.getByText(text.games[order[round - 1]].how)).toBeInTheDocument();
     press(text.play);
     await wait(36);
-    press(round < 3 ? text.nextRound : text.toPodium);
+    press(round < 3 ? text.next.replace("{game}", text.games[order[round]].name) : text.toPodium);
   }
   expect(document.body.textContent).not.toMatch(/undefined|NaN|\{/);
   await act(async () => press(text.save.other.replace("{count}", "3")));

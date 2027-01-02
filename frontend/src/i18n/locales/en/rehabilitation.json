@@ -336,30 +336,23 @@
     },
     "party": {
       "title": "Pancake Party",
-      "teaser": "Roll the die, play short games against three rivals, and carry your prize on your head.",
+      "teaser": "Play short games in a row against three rivals, and carry your prize on your head.",
       "open": "Start a party",
-      "intro": "Go around the island with three rivals. Each stop is a mini game, and the prize is pancakes, carried on your head.",
-      "gamesTitle": "Games on the board",
-      "gamesHint": "Turn off any game that is not right for this patient today. Keep at least three.",
-      "length": "Length",
-      "roundsCount": "{count} games",
+      "intro": "Silver the cat hosts short games against three rivals. The prize is pancakes, carried on your head.",
+      "gamesTitle": "Choose the games",
+      "gamesHint": "Tap them in the order you want to play. Leave out any game that is not right for this patient today.",
       "start": "Start the party",
       "leave": "Leave the party",
       "back": "Back to the rules",
       "finish": "Finish!",
-      "round": "Round {round} of {rounds}",
-      "roll": "Roll the die",
-      "rolling": "On the move",
       "miniGame": "Mini game {round} of {rounds}",
       "play": "Play",
-      "swap": "Another game",
       "safety": "Keep a chair or a rail within reach.",
       "resultsLabel": "Result of the mini game",
       "standingsLabel": "Standings",
       "raceLabel": "Race against the three rivals",
       "rivalsNote": "The share is the success rate. The rivals are played by the computer.",
       "toPodium": "See the podium",
-      "nextRound": "Next round",
       "youWin": "You win!",
       "rivalWins": "{name} wins!",
       "yourGames": "Your games",
@@ -387,8 +380,8 @@
       },
       "racers": {
         "you": "You",
-        "zuzu": "Zuzu",
         "kiko": "Kiko",
+        "mocha": "Mocha",
         "bo": "Bo"
       },
       "games": {
@@ -429,7 +422,9 @@
           "how": "Move sideways and paddle through each gap."
         }
       },
-      "host": "The cat, host of the party"
+      "host": "Silver the cat, host of the party",
+      "later": "Play it later",
+      "next": "Next: {game}"
     }
   }
 }

@@ -2,7 +2,7 @@ import { CanvasTexture, CapsuleGeometry, CatmullRomCurve3, ConeGeometry, Cylinde
 
 import { paint, solid } from "./kit.js";
 
-// The cat, host of the party: a grey tabby with a white blaze and chest, light blue eyes, a
+// Silver, host of the party: a grey tabby with a white blaze and chest, light blue eyes, a
 // dark tail, and a black collar with a silver bell. He sits upright and is seldom impressed.
 
 const GREY = "#A8A19B";

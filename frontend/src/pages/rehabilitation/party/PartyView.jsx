@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 
-import island from "../../../assets/party/island.webp";
+import picture from "../../../assets/party/stage.webp";
 import { canDraw3D } from "../game3d/GameView.jsx";
 
 const MAX_RATIO = 2;
@@ -9,15 +9,14 @@ const SLOW_FRAME_MS = 26;
 const FRAMES_PER_CHECK = 45;
 
 /**
- * The island and the stage of the party. `phase` names the scene and `sceneKey` changes when it
+ * The stage of the party. `phase` names the scene and `sceneKey` changes when it
  * starts again. A hidden view keeps its world but draws nothing. Where 3D cannot be drawn, a still
- * of the island stands in, and the panels above it tell the story.
+ * of it stands in, and the panels above it tell the story.
  */
 export function PartyView({ party, phase, sceneKey, hidden }) {
   const canvasRef = useRef(null);
   const latest = useRef({ party, phase, hidden });
   const sceneRef = useRef({ key: null, since: 0 });
-  const [games] = useState(party.games);
   const [flat, setFlat] = useState(() => !canDraw3D());
 
   useEffect(() => {
@@ -37,10 +36,10 @@ export function PartyView({ party, phase, sceneKey, hidden }) {
       setFlat(true);
     };
     const start = async () => {
-      // The letters of the board are drawn with the font of the games.
+      // The numbers of the podium are drawn with the font of the games.
       const [{ PartyStage }] = await Promise.all([import("./PartyStage.js"), document.fonts?.load('900 40px "Nunito Variable"')]);
       if (stopped) return;
-      stage = new PartyStage(canvas, { games });
+      stage = new PartyStage(canvas);
       canvas.addEventListener("webglcontextlost", lost);
       let ratio = Math.min(window.devicePixelRatio || 1, MAX_RATIO);
       const fit = () => stage.resize(canvas.clientWidth, canvas.clientHeight, ratio);
@@ -85,8 +84,8 @@ export function PartyView({ party, phase, sceneKey, hidden }) {
       canvas.removeEventListener("webglcontextlost", lost);
       stage?.dispose();
     };
-  }, [flat, games]);
+  }, [flat]);
 
-  if (flat) return <img src={island} alt="" className={`absolute inset-0 h-full w-full object-cover ${hidden ? "invisible" : ""}`} />;
+  if (flat) return <img src={picture} alt="" className={`absolute inset-0 h-full w-full object-cover ${hidden ? "invisible" : ""}`} />;
   return <canvas ref={canvasRef} className={`absolute inset-0 h-full w-full ${hidden ? "invisible" : ""}`} aria-hidden="true" />;
 }

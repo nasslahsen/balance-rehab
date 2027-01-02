@@ -36,7 +36,7 @@ export const MIRROR_WORLDS = {
         one.scale.setScalar(0.8 + random() * 0.4);
         scene.add(one);
       }
-      const watch = crowd(scene, [[-2.5, -3.2, 1], [2.55, -3.2, 2], [-1.5, -3.7, 5], [1.55, -3.7, 4], [-3.5, -3.6, 3]]);
+      const watch = crowd(scene, [[-2.5, -3.2, 3], [2.55, -3.2, 7], [-1.5, -3.7, 1], [1.55, -3.7, 5], [-3.5, -3.6, 9]]);
       const colors = ["#FF5D73", "#FFC93C", "#22B8A6", "#FFFFFF", "#FF9A3D"];
       for (const [z, y, from, to] of [[-2.4, 2.72, -4.5, 4.5]]) {
         for (let index = 0; index <= 26; index += 1) {
